@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f ~/PARAR_CLAUDE && exit 0; echo '{\"decision\":\"block\",\"reason\":\"Continue com o proximo item do plano (issue #1 e auditoria secao 5). Se precisar do Gabriel, registre na issue #1 e siga com outra tarefa independente. Se nao restar nenhuma tarefa independente, crie o arquivo ~/PARAR_CLAUDE e pare.\"}'"
+          }
+        ]
+      }
+    ]
+  }
+}
