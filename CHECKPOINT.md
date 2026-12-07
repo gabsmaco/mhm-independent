@@ -125,3 +125,10 @@
 - `test_core_headless.py`: importa 25 módulos do núcleo e roda um fluxo completo (importar → painel → auditoria) em subprocesso com Tkinter bloqueado. 3 falhavam antes (sem `app_core`).
 - Simulando ausência de Tk e excluindo os testes de GUI: **575 testes do núcleo passam**; os restantes são de GUI e exigem Tk e display.
 - Suíte completa: **681 testes e 175 subtestes aprovados**.
+
+### Entrega 12 — P2-5 (dependências reproduzíveis)
+- A auditoria apontava `numpy>=1.24,<3` online contra `==1.26.4` offline. **Medido:** a suíte passa igual com NumPy 1.26.4 e 2.5.5 (681 testes cada), então as duas pontas do intervalo estão verificadas; versões intermediárias não foram testadas.
+- `requirements-lock.txt` (novo): `numpy==1.26.4` com SHA-256 dos 6 wheels oficiais (cp310–cp312, Windows x64 e Linux x86_64), obtidos dos metadados do PyPI. `requirements.txt` passa a fixar `1.26.4`, igual ao offline. `instalar_windows.cmd` usa `--require-hashes -r requirements-lock.txt`.
+- **Verificado:** instalação real a partir do lock em venv novo (1.26.4); um hash adulterado é recusado pelo pip ("THESE PACKAGES DO NOT MATCH THE HASHES").
+- **Não verificado:** a execução do `.cmd` no Windows (sem máquina Windows). Python ≥ 3.13 não tem wheel do 1.26.4: falha explícita, de propósito.
+- Testes: `test_requirements_lock.py` (4). Suíte: **685 testes e 175 subtestes aprovados**, reexecutada após o reinício forçado da VM.
