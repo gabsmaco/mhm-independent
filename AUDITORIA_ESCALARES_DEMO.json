@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "ok": 2
+  },
+  "records": [
+    {
+      "kind": "scalar",
+      "sha256": "b4b4bb70944557d19a61daa24e027970ecd21bf7105e9af59a9f4ad35f31eb18",
+      "source_line": 2,
+      "status": "ok"
+    },
+    {
+      "kind": "scalar",
+      "sha256": "b4b4bb70944557d19a61daa24e027970ecd21bf7105e9af59a9f4ad35f31eb18",
+      "source_line": 3,
+      "status": "ok"
+    }
+  ]
+}

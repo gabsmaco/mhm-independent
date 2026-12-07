@@ -1,0 +1,40 @@
+{
+  "demo": {
+    "files": 6,
+    "pages": 3525,
+    "data_candidates": 2089,
+    "directories_parsed": 1112,
+    "invalid_directories": 0,
+    "partial_bytes": 0,
+    "lval_candidates": 977,
+    "owner_tdef_candidates": 776,
+    "owner_other": 336,
+    "owner_out_of_range": 0,
+    "slots": 36465,
+    "ordinary": 35760,
+    "deleted_flag": 477,
+    "overflow_flag": 477,
+    "unusual_flag": 0,
+    "invalid_offsets": 50,
+    "non_descending": 249
+  },
+  "custdata": {
+    "files": 11,
+    "pages": 14431,
+    "data_candidates": 10572,
+    "directories_parsed": 4218,
+    "invalid_directories": 0,
+    "partial_bytes": 0,
+    "lval_candidates": 6354,
+    "owner_tdef_candidates": 3573,
+    "owner_other": 645,
+    "owner_out_of_range": 0,
+    "slots": 110330,
+    "ordinary": 108675,
+    "deleted_flag": 1257,
+    "overflow_flag": 1257,
+    "unusual_flag": 0,
+    "invalid_offsets": 120,
+    "non_descending": 859
+  }
+}

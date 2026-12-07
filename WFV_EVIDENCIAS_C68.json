@@ -1,0 +1,27 @@
+{
+  "reference_only": true,
+  "wfv_files": 13,
+  "wfv_unique": 11,
+  "word_count_total_including_duplicates": 2240000,
+  "byte_order_candidates": {
+    "big": 4,
+    "little": 9
+  },
+  "window_votes": {
+    "little": 351,
+    "big": 193,
+    "inconclusive": 7
+  },
+  "ttt_pairs_matching_candidate": 6,
+  "ttt_unique": 2,
+  "ttt_pair_count_distribution": {
+    "1567": 2,
+    "454": 4
+  },
+  "rbm_example_header": {
+    "status": "candidate_only",
+    "aligned_512": true,
+    "complete_header_candidate": true,
+    "mt400_at_offset28": true
+  }
+}

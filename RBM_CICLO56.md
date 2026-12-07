@@ -1,0 +1,10 @@
+# Ciclo 56 — definições de tabelas Jet (0.56.0)
+
+Base: Ciclo 55, 223 testes aprovados na execução local. Laboratório novo `jet_schema_lab.py`, leitura somente em Jet 3, sem alterar os bancos. Referência pública de estrutura: https://github.com/mdbtools/mdbtools/blob/dev/HACKING.md, seção TDEF; implementação independente. Identifica cabeçalhos candidatos, encadeamento de páginas, contagens de colunas, slots variáveis, tipos de colunas e contagens declaradas de índices e linhas. O prefixo de descritores é conferido contra a extensão da definição. Ciclos, referências ausentes e limites inválidos são rejeitados. Jet 4 não suportado neste módulo. Não interpreta nomes, conteúdo de campos, permissões, índices, catálogo lógico ou relações entre tabelas.
+
+## Evidência da execução
+6 MDB/DBZ de demonstração e 11 de CustData (extração temporária do arquivo original, sem retenção de valores). 17.956 páginas, 754 páginas candidatas TDEF; 743 raízes interpretadas, 11 definições em múltiplas páginas; 675 marcadas como tabelas de usuário e 68 de sistema. 7.468 descritores de coluna, incluindo 644 float32 e 41 float64. 118.929 linhas declaradas nos cabeçalhos; não são contagens de medições confirmadas. 4.349 páginas de dados candidatas com ponteiro para raiz interpretada; 981 não associadas. 2.486 índices lógicos declarados e 2.154 físicos declarados, sem validação das árvores. Os números somam todos os bancos, inclusive arquivos repetidos. Não há evidência de que todos os bancos sejam dados industriais reais. O reconhecimento é estrutural e não prova integridade nem equivalência com o motor Jet. Nenhum nome, caminho ou valor de cliente exportado. Não há acesso a dados protegidos por senha nem tentativa de contornar controles.
+
+## Uso
+`python jet_schema_lab.py arquivo.mdb` (ou .dbz reconhecido).
+A saída JSON contém somente agregados. A próxima etapa é validar com motor Jet autorizado e mapear colunas de bancos de demonstração para grandezas, unidades e configurações de aquisição. A estrutura RBM, comunicação física, equivalência matemática e homologação Windows permanecem pendentes. Interface, portal, esquema SQLite e motor de análise preservados.

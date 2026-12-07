@@ -1,0 +1,87 @@
+{
+  "source": "ANALISE_MATEMATICA_IL.zip / 01_ESTATISTICAS/005_CalcLib.dll.il.txt",
+  "source_sha256": "bd2d27e94ed2693976aa7e3236e71fcbcff6ef4151bfffcad41ebe029e93990b",
+  "status": "observacao estatica; nao homologado",
+  "records": [
+    {
+      "method": "RMS",
+      "token": "0x0600030e",
+      "rva": "0x00011d4c",
+      "line": 1373,
+      "behavior": "RMS de prefixo; inicio so ajusta a contagem; flag remove DC",
+      "implementation": "observed_rms"
+    },
+    {
+      "method": "StdDev",
+      "token": "0x06000308",
+      "rva": "0x00011a48",
+      "line": 902,
+      "behavior": "desvio amostral float64 usa inicio",
+      "implementation": "observed_stddev"
+    },
+    {
+      "method": "StdDev",
+      "token": "0x0600030a",
+      "rva": "0x00011b4c",
+      "line": 1063,
+      "behavior": "desvio amostral float32 usa prefixo",
+      "implementation": "observed_stddev"
+    },
+    {
+      "method": "StdDev",
+      "token": "0x0600030c",
+      "rva": "0x00011c4c",
+      "line": 1218,
+      "behavior": "desvio amostral int32 usa prefixo",
+      "implementation": "observed_stddev"
+    },
+    {
+      "method": "SkewKurt",
+      "token": "0x06000322",
+      "rva": "0x00012368",
+      "line": 2084,
+      "behavior": "assimetria e excesso de curtose com desvio amostral",
+      "implementation": "observed_moments"
+    },
+    {
+      "method": "WaveformInfo",
+      "token": "0x06000023",
+      "rva": "0x000038bc",
+      "line": 72,
+      "behavior": "pico e pico a pico podem retirar DC; RMS nao retira; saida float32",
+      "implementation": "observed_waveform"
+    },
+    {
+      "method": "WaveformCrest",
+      "token": "0x06000021",
+      "rva": "0x00003878",
+      "line": 39,
+      "behavior": "wrapper devolve terceiro float de WaveformInfo (RMS), nao razao",
+      "implementation": "observed_waveform"
+    },
+    {
+      "method": "RemoveDCInPlace",
+      "token": "0x06000327",
+      "rva": "0x00012600",
+      "line": 2275,
+      "behavior": "media convertida a float32 antes da subtracao; mutacao original",
+      "implementation": "observed_remove_dc"
+    },
+    {
+      "method": "GetRMSOverRange",
+      "token": "0x06000314",
+      "rva": "0x00011ebc",
+      "line": 1569,
+      "behavior": "RSS com indices truncados inclusivos; nao divide pela contagem",
+      "implementation": "observed_rss"
+    },
+    {
+      "method": "AdjustLength",
+      "token": "0x06000355",
+      "rva": "0x00013bc0",
+      "line": 2448,
+      "behavior": "ajusta contagem ao tamanho; zero/zero significa vetor inteiro",
+      "implementation": "_bounds"
+    }
+  ]
+}

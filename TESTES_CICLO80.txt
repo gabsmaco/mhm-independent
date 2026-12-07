@@ -1,0 +1,4 @@
+Baseline C79: CRC ZIP OK; 587 passed, 95 subtests passed in 15.61s.
+Testes específicos da integração e central: 27 passed in 4.80s (11 novos).
+Regressão Linux/Xvfb: 598 passed, 95 subtests passed in 14.83s.
+Recheck Linux/Xvfb: 598 passed, 95 subtests passed in 15.12s.

@@ -1,0 +1,7 @@
+Baseline (C61): xvfb-run -a python -m unittest discover — 337 tests in 7.170s, OK.
+Novos testes: python -m unittest test_iir_filter_lab test_mechanical_fault_lab — 30 tests in 0.040s, OK.
+Regressão: xvfb-run -a python -m unittest discover — 367 tests in 7.620s, OK.
+Recheck: xvfb-run -a python -m unittest discover — 367 tests in 7.503s, OK.
+Compilação: python -m compileall -q ., OK.
+Oráculo independente local: SciPy 1.17.0, butter/sosfreqz/sosfilt, 8 projetos (passa-baixa/alta, ordens 2/4/6/8), fs=1024 Hz, cutoff=90 Hz, 200 frequências, 4096 amostras aleatórias seed=62. Erro absoluto máximo complexo da resposta: 3.8238279430157285e-15. Erro máximo amostra a amostra: 4.440892098500626e-15. Não é comparação com MHM original.
+Linux/Xvfb; Windows, CSI físico e dados industriais não homologados. Nenhuma nova leitura de dados de cliente neste ciclo.

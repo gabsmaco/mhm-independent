@@ -1,0 +1,19 @@
+{
+  "source": "demonstracao original",
+  "files": 13,
+  "words": 2240000,
+  "ttt_pairs": 6,
+  "distinct_ttt": 2,
+  "group_counts": {
+    "5120": {
+      "files": 4,
+      "word_count_over_scalar": 26.0
+    },
+    "2560": {
+      "files": 2,
+      "word_count_over_scalar": 60.0
+    }
+  },
+  "minmax_checks": 13,
+  "unknown_physical_calibration": true
+}

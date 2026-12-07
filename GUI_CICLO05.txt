@@ -1,0 +1,1 @@
+Janela Tk criada e encerrada em display virtual Linux; sem teste de cliques.

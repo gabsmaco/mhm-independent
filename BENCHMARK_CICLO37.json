@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "system": "Linux",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "sqlite": "3.46.1",
+  "samples_per_record": 4096,
+  "records": 20,
+  "database_bytes": 1736704,
+  "backup_bytes": 1736704,
+  "import_seconds": 0.13644080499999944,
+  "audit_seconds": 0.0016302640000063207,
+  "backup_seconds": 0.016875138000003176
+}

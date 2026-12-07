@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "metadata": {
+    "origin": "synthetic",
+    "device_model": "DEMO",
+    "software_version": "DEMO",
+    "export_operation": "CSV neutro"
+  },
+  "files": [
+    {
+      "path": "exports/amostra_sintetica.csv",
+      "size_bytes": 26117,
+      "sha256": "770225a98e9202d275e0b271efc2841dfe19586f455eaa934692f4af97c55d8d",
+      "kind": "unknown"
+    }
+  ],
+  "note": "Integridade interna verificada; origem declarada, formato CSI não confirmado"
+}

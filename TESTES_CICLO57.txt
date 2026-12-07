@@ -1,0 +1,23 @@
+Ciclo 57 — testes reais Linux/Xvfb
+
+baseline
+----------------------------------------------------------------------
+Ran 234 tests in 7.862s
+
+OK
+
+regressao
+----------------------------------------------------------------------
+Ran 246 tests in 7.956s
+
+OK
+
+recheck
+----------------------------------------------------------------------
+Ran 246 tests in 7.867s
+
+OK
+
+Compilacao OK. Arquivos anteriores preservados: 205
+Alteracoes: ESTADO_DO_PROJETO.md, README.md, diagnostics.py
+SHA256 rollback ciclo56: 477d3f61ae6ae831aabe68cb121b89df8c6685a4c33c88f497ccd8b7758c5150

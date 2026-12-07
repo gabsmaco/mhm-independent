@@ -1,0 +1,29 @@
+Baseline (Linux/Xvfb)
+----------------------------------------------------------------------
+Ran 438 tests in 9.687s
+
+OK
+
+Novos testes
+----------------------------------------------------------------------
+Ran 13 tests in 0.844s
+
+OK
+
+Regressão
+----------------------------------------------------------------------
+Ran 451 tests in 11.251s
+
+OK
+
+Recheck
+----------------------------------------------------------------------
+Ran 451 tests in 11.807s
+
+OK
+
+Compilação: OK
+Arquivos removidos: 0
+Alterados: ESTADO_DO_PROJETO.md, README.md, app.py, diagnostics.py
+Adicionados: INTERFACE_CICLO67.md, iniciar_central_windows.cmd, suite.py, test_suite.py, TESTES_CICLO67.txt
+SHA256 baseline: eaa78d92cedba3d7c9d9268a6a2a98a7073fa0e378d237197207242c78571f24

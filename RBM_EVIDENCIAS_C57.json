@@ -1,0 +1,41 @@
+{
+  "demo": {
+    "files": 6,
+    "pages": 3525,
+    "user_definitions": 222,
+    "names_parsed": 2459,
+    "candidate_tables": 49,
+    "candidate_fields": 77,
+    "fixed_numeric_candidates": 71,
+    "fixed_only_tables": 9,
+    "type_association": 49,
+    "type_rotation": 13,
+    "type_units": 10,
+    "type_frequency": 4,
+    "rows_examined": 104,
+    "finite_cells": 108,
+    "finite_association": 104,
+    "finite_frequency": 4,
+    "type_timestamp": 1
+  },
+  "custdata": {
+    "files": 11,
+    "pages": 14431,
+    "user_definitions": 453,
+    "names_parsed": 4397,
+    "candidate_tables": 59,
+    "candidate_fields": 87,
+    "fixed_numeric_candidates": 80,
+    "type_amplitude": 1,
+    "type_units": 12,
+    "fixed_only_tables": 12,
+    "type_association": 54,
+    "type_rotation": 14,
+    "type_timestamp": 2,
+    "rows_examined": 104,
+    "finite_cells": 108,
+    "finite_association": 104,
+    "finite_frequency": 4,
+    "type_frequency": 4
+  }
+}

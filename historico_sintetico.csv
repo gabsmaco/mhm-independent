@@ -1,0 +1,2 @@
+id,asset,point,timestamp,unit,synthetic,rms,rms_ac,peak_to_peak,dominant_hz,dominant_peak,resolution_hz,alarm
+1,DEMO,H,2026-11-25T15:00:00+00:00,mm/s,True,1.414213562373095,1.414213562373095,4.0,50.0,2.0,1.0,ATENCAO

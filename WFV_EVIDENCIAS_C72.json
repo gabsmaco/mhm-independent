@@ -1,0 +1,11 @@
+{
+  "scope": "demonstration_only",
+  "wfv_count": 13,
+  "word_count": 2240000,
+  "candidate_links": 13,
+  "repeated_field_52_116": 9,
+  "ttt_consistent": 6,
+  "both_fields_nonzero_with_ttt": 6,
+  "both_fields_zero_without_ttt": 7,
+  "calibrated": 0
+}

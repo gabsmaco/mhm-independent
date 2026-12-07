@@ -1,0 +1,8 @@
+# Ciclo 74 — catálogo de referências e dependências nativas
+Base: C73, ZIP íntegro com 287 arquivos, cujo código e testes preparatórios já foram reexecutados localmente (519 testes, 86 subtestes). Mantém o instalador portátil e documentação C73, sem sobrescrever o pacote anterior.
+
+Catálogo independente somente leitura, limitado a ITSF v3/ITSP v1 e PMGL, valida limites e contagens. Referência pública: https://tika.incubator.apache.org/3.3.2/api/org/apache/tika/parser/microsoft/chm/class-use/ChmAccessor.html . Verificado em 26 CHM originais: 4452 entradas, 624 caminhos .htm/.html, todos na seção comprimida 1. Não descomprime LZX nem interpreta texto; contagem não representa tópicos únicos. Leitura em memória, não destinada a arquivos arbitrariamente grandes. Nenhum manual distribuído.
+
+Inspeção local objdump -p de quatro bibliotecas de referência: transDat, XFRALG, XFRBAL2, XFRData2; todas PE32, oito dependências diretas comuns. DAF42.dll fornece as importações FreeWaveform, GetRangeWaveform, StoreWaveform e GetNextSampleID em todas as quatro. Também aparecem NAD42.dll e csiglob.dll. As quatro exportam CreateRBMFileEx e ReadAnalyzerFileEx. É uma evidência estática de dependência, não de caminho de execução WFV, ABI, layout ou escala. Nenhuma DLL original executada ou distribuída, nenhum mecanismo de licença alterado. Próximo alvo DAF42/NAD42 e descompressão CHM offline.
+
+Sem nova investigação de clientes, calibração, equivalência matemática, CSI físico ou homologação Windows. Central portátil permanece disponível como script, não EXE comprovado. Portal separado. Custo adicional zero.

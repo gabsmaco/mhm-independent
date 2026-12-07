@@ -1,0 +1,11 @@
+# Ciclo 57 — reconhecimento de campos e leitura numérica conservadora
+
+Base: ciclo 56, 234 testes. Novo laboratório `jet_measurement_lab.py`, separado do motor de produção.
+
+- Lê descritores e nomes Jet 3, inclusive cadeias TDEF previamente validadas. Classifica nomes por lista explícita de termos normalizados; não afirma semântica industrial. A classificação não examina dados textuais de registros.
+- Para tabelas sem slots variáveis e sem colunas removidas, examina células candidatas de tipos byte/int16/int32/float32/float64 com máscara de nulos e limites do registro. Ignora registros sinalizados e diretórios inconsistentes. Não recupera registros apagados. Não implementa criptografia, mapas de alocação ou validação de integridade de catálogo; páginas candidatas podem ser antigas ou duplicadas. Valores finitos não provam validade física.
+- Saída exclusivamente agregada (sem nomes de tabelas/colunas, valores, caminhos ou identificadores). Fontes originais abertas apenas para leitura. Nenhum banco original copiado para o pacote. As amostras unitárias são sintéticas.
+- 6 bancos de demonstração + 11 bancos CustData: 6.856 nomes de colunas em 675 definições de usuário, 108 tabelas candidatas, 164 campos candidatos (151 numéricos fixos). Em 21 definições elegíveis para leitura fixa, 208 posições de linha examinadas e 216 células finitas: 208 associação, 8 frequência. Contagens por arquivo, sem deduplicação; os números iguais nas duas populações não comprovam independência. Não foram encontrados valores confirmados de amplitude, RMS ou unidades nesta rodada.
+- Referências públicas de formato: https://github.com/mdbtools/mdbtools/blob/dev/HACKING.md ; https://mdbtools.gitlab.io/mdbtools/d1/d9b/write_8c.html . Implementação independente em Python, sem incorporar código proprietário.
+
+Uso local: `python jet_measurement_lab.py arquivo.mdb` (também DBZ com assinatura Jet 3). Não importa dados no SQLite. Próximo: interpretar registros variáveis, cruzar catálogo/uso das páginas, identificar semântica e unidades por exemplos e manuais, deduplicar referências; investigar RBM proprietário e CSI em paralelo. Sem homologação Windows, matemática com original ou comunicação física CSI.

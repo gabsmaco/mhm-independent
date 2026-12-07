@@ -1,0 +1,546 @@
+{
+  "volumes": [
+    {
+      "name": "RBMsuite_PARTES.7z.001",
+      "size": 209715200,
+      "sha256": "7a3da19bae0587e72bf1b7ce13cf9fdf69ce1b1c783008fefcd9200f4ce8b0a6"
+    },
+    {
+      "name": "RBMsuite_PARTES.7z.002",
+      "size": 209715200,
+      "sha256": "7d44a84b9aaeba868171e9349e84b77b3095256050a762b08b3cfdc5946f838f"
+    },
+    {
+      "name": "RBMsuite_PARTES.7z.003",
+      "size": 172054965,
+      "sha256": "815c55a0c44d5c731cf0559612eaf1529823919b5d91a3500a90f6d627d8e219"
+    }
+  ],
+  "archive_file_count": 1738,
+  "extracted": [
+    {
+      "name": "MHMHelp.xml",
+      "size": 383890,
+      "sha256": "1a615551d250e0c9b0b77e731076a42c65107d4cebc58f91a2eda69006801a61"
+    },
+    {
+      "name": "MHMHelpSchema.xsd",
+      "size": 1940,
+      "sha256": "4cfc8b3909a8eaac9019e916a981f9f87f3f8b0eac5afb9aee767f961f2c01e9"
+    },
+    {
+      "name": "CAnlCPL.rpt",
+      "size": 115712,
+      "sha256": "073a57f5cd1f8c0dab9ae874a5828fe8d87956d296df5d5023e50f8a9fe872ed"
+    },
+    {
+      "name": "CmCstCPL.rpt",
+      "size": 100352,
+      "sha256": "a835b8eb48dff391bc1c1981b1c1085b89f49299cc09579b7a211577771d7a6e"
+    },
+    {
+      "name": "Custrep1.rpt",
+      "size": 190464,
+      "sha256": "2ffd2497fec538f16cbcb74de6103aaa0cc50da707066217218abb3cebcc6c22"
+    },
+    {
+      "name": "Custrep2.rpt",
+      "size": 192512,
+      "sha256": "79d85bdb0d6c1df8626501302e71dc0b56f58e9d4b71c3e5862346dcd3f682f8"
+    },
+    {
+      "name": "Custrep3.rpt",
+      "size": 191488,
+      "sha256": "f4b689578208f040c85d3340cd00b5baf3761ca86422a6f5bbcc7f811febb66a"
+    },
+    {
+      "name": "Custrep4.rpt",
+      "size": 190464,
+      "sha256": "4b280b87181ca086ef76b00b0eee5cd2e90554a43e5d4ffebc4d4d4f979782c0"
+    },
+    {
+      "name": "Custrep5.rpt",
+      "size": 189952,
+      "sha256": "4a59a18238c5c26675bd2099fd380ec0ca3281857931f0462893af3d8d1494ad"
+    },
+    {
+      "name": "EqDtlCPL.rpt",
+      "size": 226816,
+      "sha256": "4f7cd1306f4af9e5ccd850f0057934b0d226c80726fce415c32d353bf5ce6512"
+    },
+    {
+      "name": "EqDtl_Lt.rpt",
+      "size": 212992,
+      "sha256": "c426484ff487f729f2d1a0c52900c1802bbc885248dec77da5f4b7694eb07151"
+    },
+    {
+      "name": "Fclsshit.rpt",
+      "size": 104448,
+      "sha256": "86007c7f335cc880f28fa44819fe30ffb199c53e9c657a734033922433ef1f9e"
+    },
+    {
+      "name": "Fctovtim.rpt",
+      "size": 112128,
+      "sha256": "1f2cb520da847455abece7bd6fae7a3e4a10c3dfa58bcac0c02996fd6f11e6c9"
+    },
+    {
+      "name": "FfwDump.rpt",
+      "size": 102400,
+      "sha256": "f0f3f6399ad256bb759da1c1d6303c23b984e38870ec4c2694d32fb1083d6bbd"
+    },
+    {
+      "name": "fltSumA.rpt",
+      "size": 113152,
+      "sha256": "af078b97849d8a41da6293dc22bc9c7984153f39c318d28e7bc16942d07698ae"
+    },
+    {
+      "name": "FltSumB.rpt",
+      "size": 104960,
+      "sha256": "1a029bb630dba82bb8f4a2151713a26a83bbbc3b7b55075c28f4d82cbc994424"
+    },
+    {
+      "name": "FltSumC.rpt",
+      "size": 132608,
+      "sha256": "10507dcaa82ed7bf5e9e132b02cec8514c79f822696652a3c1627602c4ad9327"
+    },
+    {
+      "name": "FltSumCL.rpt",
+      "size": 123904,
+      "sha256": "0a4c724b682ac956944d68acbf8ba9c14b988bc59b77c14d1e65d5c3bc00bb06"
+    },
+    {
+      "name": "fltsumD.rpt",
+      "size": 93696,
+      "sha256": "82239d9d8fe7fb4e865816dd339b5e07240ebdaa6daf9a28fdd4df046ecf30a0"
+    },
+    {
+      "name": "fltsumd0.rpt",
+      "size": 217088,
+      "sha256": "0e33a7e523727a6482a42b290922c6fa3f1de4957c9fe161d4d09202e9192cb4"
+    },
+    {
+      "name": "FltSumDB.rpt",
+      "size": 124416,
+      "sha256": "ce33a85a6d47d650555ac02c1cc1123e1d12f0d36dd7e7bbb28a89eb69755478"
+    },
+    {
+      "name": "fltsumE.rpt",
+      "size": 90624,
+      "sha256": "fcddf903b89572ae223fc8bc5f630c5cfc9f6007568781fe503646edb2f1d5ee"
+    },
+    {
+      "name": "FlwupCPL.rpt",
+      "size": 200704,
+      "sha256": "d9333b7ec4880feba66a56cdf4cbab726238baeec45c5bc051806bb60d446e2c"
+    },
+    {
+      "name": "RBMintro.rpt",
+      "size": 85504,
+      "sha256": "f6ac949d51ca831b8a5634dfa021124e715e052dec9cc6e03d0e20b64895555c"
+    },
+    {
+      "name": "Rootcanl.rpt",
+      "size": 104960,
+      "sha256": "8a419b5706957fbc47631534f38eb84469910b6c857680b0d800ab8fa8b4572a"
+    },
+    {
+      "name": "Stub.rpt",
+      "size": 88576,
+      "sha256": "06c39d90bb3691c2f3966c9538c0eb7cc8b85d09cd2f08063567861ae9b39e40"
+    },
+    {
+      "name": "WkOrdCPL.rpt",
+      "size": 121344,
+      "sha256": "f945f0d5eb9b95494ca36349ca6f38a603916ef358314a7f917f4c63b866b601"
+    },
+    {
+      "name": "WorkOrdr.rpt",
+      "size": 123392,
+      "sha256": "8f810c72f90247bdf455a720e2e6f9b664498b0fa4925c39766d7ee20512e2cc"
+    }
+  ],
+  "volumes_match_c75": true,
+  "help_map": {
+    "forms": 75,
+    "controls": 1482,
+    "nonempty": 629,
+    "page_matched": 624,
+    "fragment_unverified": 624,
+    "empty": 928,
+    "page_missing": 1,
+    "manual_missing": 4
+  },
+  "report_headers": {
+    "cfb_header_candidate": 26
+  },
+  "crystal_file_identification": 26,
+  "manuals": [
+    {
+      "name": "Cmpdsgst.chm",
+      "sha256": "aa057a090094a3cfe670e61047d07d6a8f74b9f98ecefd65f276c80c9102f2c5",
+      "entries": 462,
+      "html": 108
+    },
+    {
+      "name": "Credits.chm",
+      "sha256": "9facd978ba814a8f7fb28028bcad1ef2fbd46bcfc5d0383b931c31df4b25f0d4",
+      "entries": 33,
+      "html": 5
+    },
+    {
+      "name": "DbFix.chm",
+      "sha256": "eb5b82f89a081a1870a6b35d51b71a22aab7a5d05518602e17006a486820164d",
+      "entries": 28,
+      "html": 2
+    },
+    {
+      "name": "DbUtly.chm",
+      "sha256": "3619a13f147850504adf837f236482e71a2844348cb82be507f2b36859192afc",
+      "entries": 89,
+      "html": 1
+    },
+    {
+      "name": "DbZip.chm",
+      "sha256": "77104a0cf7bed7b66292cdcf3cfb6777f249e96d8d054d6f681abd96bb145c43",
+      "entries": 51,
+      "html": 1
+    },
+    {
+      "name": "DiagnosticAnalysis.chm",
+      "sha256": "0ea9f2c1bf509bec258107571677d6de9ac67d53b2981af196494c033f40c0c9",
+      "entries": 832,
+      "html": 46
+    },
+    {
+      "name": "Glossary.chm",
+      "sha256": "4f06850790499db6ce240f26617e820f325b552aa4cc3f4c8e4b13637d91a622",
+      "entries": 23,
+      "html": 1
+    },
+    {
+      "name": "Oilview.chm",
+      "sha256": "23a1e244c436c70be8c2178c481836311237719c9185a101eba40299a0bb79d5",
+      "entries": 222,
+      "html": 19
+    },
+    {
+      "name": "OnlineSw.chm",
+      "sha256": "cc234ef2be1b3e6fa747d65d7fae3523900d7be024bdf122e4e2613af90cefde",
+      "entries": 300,
+      "html": 15
+    },
+    {
+      "name": "RFWatch.chm",
+      "sha256": "22cd88dd59daf0ee9d1bd7010d7a1f39ca2d78aa3d07538c01f2082159ea54a7",
+      "entries": 73,
+      "html": 27
+    },
+    {
+      "name": "Rbmwizrd.chm",
+      "sha256": "7037750e5908f810ce970221f42f6a609c6ee06f3ac037f2e7935d0a6983ac65",
+      "entries": 461,
+      "html": 108
+    },
+    {
+      "name": "Tutorial.chm",
+      "sha256": "5358d937276875cff802f18c1e5930de51d29a0553ed81ff4a612caa392c575f",
+      "entries": 56,
+      "html": 18
+    },
+    {
+      "name": "UltraMgr.chm",
+      "sha256": "fba30f64ba326fc56f3a31daeef0e2cee4b29a9bde1fabbb4cfe394647c9aafa",
+      "entries": 174,
+      "html": 21
+    },
+    {
+      "name": "Vibview.chm",
+      "sha256": "e9dc0c324b03fce3d72784bf5c064a54baec643824c0f0abd8684e3dd94f5402",
+      "entries": 340,
+      "html": 7
+    },
+    {
+      "name": "autostat.chm",
+      "sha256": "8dd3d6fd8defc48d782ca961a241f8694c17889ba3f0857649dfb192ebf7b208",
+      "entries": 52,
+      "html": 23
+    },
+    {
+      "name": "master_map.chm",
+      "sha256": "5ce2843371f4e66c465c66976acfca96c850c88c899799e035997df7ba0f5822",
+      "entries": 39,
+      "html": 4
+    },
+    {
+      "name": "mtrview.chm",
+      "sha256": "ac51506f7eefc90b2d16fb00a23c851d056159513cc3ccb890553d2b2f6793e4",
+      "entries": 180,
+      "html": 48
+    },
+    {
+      "name": "nspectr.chm",
+      "sha256": "8834fd99ad49870f1234ff3b177f32afe59580d8baa521a8218674f505bcb039",
+      "entries": 59,
+      "html": 14
+    },
+    {
+      "name": "rbmadmin.chm",
+      "sha256": "405c44989c66874cac27dfcde3466adce14c2e722fa633e358b19fafa4314c64",
+      "entries": 61,
+      "html": 2
+    },
+    {
+      "name": "rbmview.chm",
+      "sha256": "39d84c420adab52a7037b04e6fb47ce344dea73293c4f6885c92ad987970362b",
+      "entries": 150,
+      "html": 34
+    },
+    {
+      "name": "rbmview2.chm",
+      "sha256": "3736de82a6d8abb82a9d089069441ddbe1148a8bdc23cac9a3051e6fcd1ac34e",
+      "entries": 223,
+      "html": 41
+    },
+    {
+      "name": "rbmware.chm",
+      "sha256": "de9f5942d4642e4f501881415e5d054739c274b5731a8debed0dcf043053728d",
+      "entries": 258,
+      "html": 7
+    },
+    {
+      "name": "reporting.chm",
+      "sha256": "eb18443e0431cf95bd8fc8aeab445151bafd85bc8c74f3575070cfeb25668ed3",
+      "entries": 93,
+      "html": 28
+    },
+    {
+      "name": "route_management.chm",
+      "sha256": "5136635fe228aca9c99b1ef6ef6e3b1638a40a4428ce747733379565c9355d8f",
+      "entries": 56,
+      "html": 16
+    },
+    {
+      "name": "sonicvw.chm",
+      "sha256": "6ce14202120165312f135bc310741355a09c1aa8301f4c1d2ee916ce4c9ad76d",
+      "entries": 90,
+      "html": 14
+    },
+    {
+      "name": "viewhlp.chm",
+      "sha256": "f53204d07f5b29d18f253e6a4d88d63346ee6fa8ba5f1eac048d98cece95af33",
+      "entries": 47,
+      "html": 14
+    }
+  ],
+  "native": [
+    {
+      "name": "XFRALG.DLL",
+      "sha256": "20c758e80ee686afb4036fdf3f6afbc0f408421c3be1c27911ce54b1363ac434",
+      "exports": 36,
+      "imports": 8
+    },
+    {
+      "name": "XFRBAL2.DLL",
+      "sha256": "6f20c33c77b4b8d1a9239dcde80b8686b975c594efe8ff35d41c683662458160",
+      "exports": 36,
+      "imports": 8
+    },
+    {
+      "name": "XFRData2.dll",
+      "sha256": "520136cfd6c301fa5313ec998c9b3fbb32006792fc046efe3a6ad60292d8f008",
+      "exports": 36,
+      "imports": 8
+    },
+    {
+      "name": "csiglob.dll",
+      "sha256": "deda078d181ce4d83872a07d4c5034646d64023b057cc7cd58d18bea9bd0546f",
+      "exports": 173,
+      "imports": 7
+    },
+    {
+      "name": "daf42.dll",
+      "sha256": "603abb4b9a3ae3b6efe8b4ab52d0a2c61efbe1032e67aa8cb42568a2de3e8143",
+      "exports": 155,
+      "imports": 5
+    },
+    {
+      "name": "nad42.dll",
+      "sha256": "637688191b8b42c5f372835840df6139496b84cf1e1e68b05c9df0799dfd6181",
+      "exports": 233,
+      "imports": 4
+    },
+    {
+      "name": "transDat.dll",
+      "sha256": "1ae7f5ab92ff5e0933620f906a544e21f8b3042acc1720dc467c84d66b021a24",
+      "exports": 36,
+      "imports": 8
+    }
+  ],
+  "native_match_count": 154,
+  "native_focus": {
+    "GetRangeWaveform": true,
+    "GetRangeSpectrum": true,
+    "GetRangeTrendOil": true,
+    "GetRangeTrendThm": true,
+    "GetRangeTrendUso": true,
+    "GetRangeTrendVib": true
+  },
+  "demo_triage": {
+    "format": 1,
+    "status": "triage_only",
+    "by_extension": {
+      ".mdb": {
+        "count": 4,
+        "matches_reference": 0,
+        "jet_signature": 4,
+        "even_size": 4
+      },
+      ".rbm": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 1
+      },
+      ".dbz": {
+        "count": 2,
+        "matches_reference": 0,
+        "jet_signature": 2,
+        "even_size": 2
+      },
+      ".ore": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 0
+      },
+      ".env": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 1
+      },
+      "._re": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 1
+      },
+      ".orb": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 0
+      },
+      "._rb": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 1
+      },
+      ".ttt": {
+        "count": 6,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 6
+      },
+      ".wfv": {
+        "count": 13,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 13,
+        "big_candidate": 4,
+        "little_candidate": 9
+      }
+    }
+  },
+  "waveforms": {
+    "files": 13,
+    "words": 2240000,
+    "linked": 13,
+    "calibrated": 0
+  },
+  "drivers": [
+    {
+      "sha256": "d7b24b1abd911d76fd56f80ae5d3e90a8a94afba609dfade161b824d2702de8a",
+      "usb_ids": [
+        "USB\\VID_1097&PID_0852"
+      ]
+    },
+    {
+      "sha256": "d7b24b1abd911d76fd56f80ae5d3e90a8a94afba609dfade161b824d2702de8a",
+      "usb_ids": [
+        "USB\\VID_1097&PID_0852"
+      ]
+    }
+  ],
+  "il_sources": [
+    {
+      "name": "MHM_analise_IL(1).zip",
+      "sha256": "b00f3c645c130659a6c24c6e589d15d8c2d7bbba0839e152d5ed974f2f2ddf6d",
+      "crc_ok": true,
+      "entries": 94
+    },
+    {
+      "name": "ANALISE_MATEMATICA_IL.zip",
+      "sha256": "a69d543f71216eec79e4e46317721b03ed3ecd3c09fb1f2b28f6f6c3866399b0",
+      "crc_ok": true,
+      "entries": 10
+    },
+    {
+      "name": "Markdown colado.md",
+      "sha256": "f60636fde2bed425ce0dad7a2eb02d555b4d8300ce8756949e5d4efdc617af4e",
+      "lines": 71,
+      "mentions": {
+        "Waveform": 0,
+        "FFT": 0,
+        "checksum": 0,
+        "serial": 56,
+        "Oil": 0,
+        "Report": 3
+      }
+    },
+    {
+      "name": "Markdown colado(1).md",
+      "sha256": "13ca043de0875beb605f5041bbe20c83c94341e4b7cf556e0bf03c0fd69e955e",
+      "lines": 227,
+      "mentions": {
+        "Waveform": 0,
+        "FFT": 0,
+        "checksum": 9,
+        "serial": 73,
+        "Oil": 0,
+        "Report": 12
+      }
+    },
+    {
+      "name": "Markdown colado(2).md",
+      "sha256": "f0720ff9557643187f10fd5cb31eca300a3dac29404742b81118204d0fe56b06",
+      "lines": 139,
+      "mentions": {
+        "Waveform": 10,
+        "FFT": 0,
+        "checksum": 0,
+        "serial": 0,
+        "Oil": 0,
+        "Report": 1
+      }
+    }
+  ],
+  "il_focus": {
+    "Report": 537,
+    "Waveform": 231,
+    "Oil": 4,
+    "Spectrum": 82,
+    "ReadAnalyzerFileEx": 5
+  },
+  "review_cycle": 78,
+  "next_review_cycle": 81,
+  "scope_limits": [
+    "No CustData records reopened; no customer raw values distributed",
+    "No CHM decompression; matched page names only, not anchor existence",
+    "RPT CFB header and file identification only, no formula or layout parsing",
+    "No logs or runtime configuration reopened; help map is XML configuration",
+    "No original DLL executed, no Windows or physical CSI verification",
+    "IL report keyword scan and index query only"
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "scope": "original_reference_metadata_only",
+  "manuals": [
+    {
+      "manual": "Cmpdsgst.chm",
+      "entries": 462,
+      "html": 108,
+      "html_compressed": 108
+    },
+    {
+      "manual": "Credits.chm",
+      "entries": 33,
+      "html": 5,
+      "html_compressed": 5
+    },
+    {
+      "manual": "DbFix.chm",
+      "entries": 28,
+      "html": 2,
+      "html_compressed": 2
+    },
+    {
+      "manual": "DbUtly.chm",
+      "entries": 89,
+      "html": 1,
+      "html_compressed": 1
+    },
+    {
+      "manual": "DbZip.chm",
+      "entries": 51,
+      "html": 1,
+      "html_compressed": 1
+    },
+    {
+      "manual": "DiagnosticAnalysis.chm",
+      "entries": 832,
+      "html": 46,
+      "html_compressed": 46
+    },
+    {
+      "manual": "Glossary.chm",
+      "entries": 23,
+      "html": 1,
+      "html_compressed": 1
+    },
+    {
+      "manual": "Oilview.chm",
+      "entries": 222,
+      "html": 19,
+      "html_compressed": 19
+    },
+    {
+      "manual": "OnlineSw.chm",
+      "entries": 300,
+      "html": 15,
+      "html_compressed": 15
+    },
+    {
+      "manual": "RFWatch.chm",
+      "entries": 73,
+      "html": 27,
+      "html_compressed": 27
+    },
+    {
+      "manual": "Rbmwizrd.chm",
+      "entries": 461,
+      "html": 108,
+      "html_compressed": 108
+    },
+    {
+      "manual": "Tutorial.chm",
+      "entries": 56,
+      "html": 18,
+      "html_compressed": 18
+    },
+    {
+      "manual": "UltraMgr.chm",
+      "entries": 174,
+      "html": 21,
+      "html_compressed": 21
+    },
+    {
+      "manual": "Vibview.chm",
+      "entries": 340,
+      "html": 7,
+      "html_compressed": 7
+    },
+    {
+      "manual": "autostat.chm",
+      "entries": 52,
+      "html": 23,
+      "html_compressed": 23
+    },
+    {
+      "manual": "master_map.chm",
+      "entries": 39,
+      "html": 4,
+      "html_compressed": 4
+    },
+    {
+      "manual": "mtrview.chm",
+      "entries": 180,
+      "html": 48,
+      "html_compressed": 48
+    },
+    {
+      "manual": "nspectr.chm",
+      "entries": 59,
+      "html": 14,
+      "html_compressed": 14
+    },
+    {
+      "manual": "rbmadmin.chm",
+      "entries": 61,
+      "html": 2,
+      "html_compressed": 2
+    },
+    {
+      "manual": "rbmview.chm",
+      "entries": 150,
+      "html": 34,
+      "html_compressed": 34
+    },
+    {
+      "manual": "rbmview2.chm",
+      "entries": 223,
+      "html": 41,
+      "html_compressed": 41
+    },
+    {
+      "manual": "rbmware.chm",
+      "entries": 258,
+      "html": 7,
+      "html_compressed": 7
+    },
+    {
+      "manual": "reporting.chm",
+      "entries": 93,
+      "html": 28,
+      "html_compressed": 28
+    },
+    {
+      "manual": "route_management.chm",
+      "entries": 56,
+      "html": 16,
+      "html_compressed": 16
+    },
+    {
+      "manual": "sonicvw.chm",
+      "entries": 90,
+      "html": 14,
+      "html_compressed": 14
+    },
+    {
+      "manual": "viewhlp.chm",
+      "entries": 47,
+      "html": 14,
+      "html_compressed": 14
+    }
+  ],
+  "native": [
+    {
+      "library": "XFRALG.DLL",
+      "pe32": true,
+      "dependencies": [
+        "DAF42.dll",
+        "KERNEL32.dll",
+        "MSVCP100.dll",
+        "MSVCR100.dll",
+        "NAD42.dll",
+        "OLEAUT32.dll",
+        "USER32.dll",
+        "csiglob.dll"
+      ],
+      "daf_waveform_imports": [
+        "FreeWaveform",
+        "GetRangeWaveform",
+        "StoreWaveform",
+        "GetNextSampleID"
+      ],
+      "exports": [
+        "CreateRBMFileEx",
+        "ReadAnalyzerFileEx"
+      ]
+    },
+    {
+      "library": "XFRBAL2.DLL",
+      "pe32": true,
+      "dependencies": [
+        "DAF42.dll",
+        "KERNEL32.dll",
+        "MSVCP100.dll",
+        "MSVCR100.dll",
+        "NAD42.dll",
+        "OLEAUT32.dll",
+        "USER32.dll",
+        "csiglob.dll"
+      ],
+      "daf_waveform_imports": [
+        "FreeWaveform",
+        "GetRangeWaveform",
+        "StoreWaveform",
+        "GetNextSampleID"
+      ],
+      "exports": [
+        "CreateRBMFileEx",
+        "ReadAnalyzerFileEx"
+      ]
+    },
+    {
+      "library": "XFRData2.dll",
+      "pe32": true,
+      "dependencies": [
+        "DAF42.dll",
+        "KERNEL32.dll",
+        "MSVCP100.dll",
+        "MSVCR100.dll",
+        "NAD42.dll",
+        "OLEAUT32.dll",
+        "USER32.dll",
+        "csiglob.dll"
+      ],
+      "daf_waveform_imports": [
+        "FreeWaveform",
+        "GetRangeWaveform",
+        "StoreWaveform",
+        "GetNextSampleID"
+      ],
+      "exports": [
+        "CreateRBMFileEx",
+        "ReadAnalyzerFileEx"
+      ]
+    },
+    {
+      "library": "transDat.dll",
+      "pe32": true,
+      "dependencies": [
+        "DAF42.dll",
+        "KERNEL32.dll",
+        "MSVCP100.dll",
+        "MSVCR100.dll",
+        "NAD42.dll",
+        "OLEAUT32.dll",
+        "USER32.dll",
+        "csiglob.dll"
+      ],
+      "daf_waveform_imports": [
+        "FreeWaveform",
+        "GetRangeWaveform",
+        "StoreWaveform",
+        "GetNextSampleID"
+      ],
+      "exports": [
+        "CreateRBMFileEx",
+        "ReadAnalyzerFileEx"
+      ]
+    }
+  ]
+}

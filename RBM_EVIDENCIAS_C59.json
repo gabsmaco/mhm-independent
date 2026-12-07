@@ -1,0 +1,41 @@
+{
+  "demo": {
+    "files": 6,
+    "pages": 3525,
+    "eligible_tables": 140,
+    "rejected_schemas": 3,
+    "rows_validated": 10702,
+    "nonnull_slots": 13018,
+    "nonnull_memo": 4454,
+    "opaque_slots": 4467,
+    "nonnull_text": 7850,
+    "nonnull_int32": 701,
+    "finite_variable_numeric": 701,
+    "null_slots": 4605,
+    "nonnull_ole": 13,
+    "flagged_rows_skipped": 14,
+    "unit_candidates": 429,
+    "unit_unrecognized": 429,
+    "empty_slots": 204
+  },
+  "custdata": {
+    "files": 11,
+    "pages": 14431,
+    "eligible_tables": 323,
+    "rows_validated": 50155,
+    "nonnull_slots": 223624,
+    "nonnull_text": 208057,
+    "null_slots": 180442,
+    "nonnull_int32": 1582,
+    "finite_variable_numeric": 1582,
+    "nonnull_ole": 165,
+    "opaque_slots": 13985,
+    "nonnull_memo": 13820,
+    "empty_slots": 311,
+    "unit_candidates": 450,
+    "unit_unrecognized": 450,
+    "invalid_directories": 18,
+    "rejected_schemas": 4,
+    "flagged_rows_skipped": 20
+  }
+}

@@ -1,0 +1,20 @@
+Baseline: ciclo 62, xvfb-run -a python -m unittest discover
+----------------------------------------------------------------------
+Ran 367 tests in 6.295s
+
+OK
+Novos testes: 29, OK
+Regressão:
+----------------------------------------------------------------------
+Ran 396 tests in 7.258s
+
+OK
+Recheck:
+----------------------------------------------------------------------
+Ran 396 tests in 7.674s
+
+OK
+Compilação: OK
+SciPy 1.17.0 8 vetores aleatórios seed 63, tamanhos 31,32,127,128,999,1024,4095,4096
+Erro máximo complexo: 2.6737711109153337e-15 Erro máximo envelope: 2.6645352591003757e-15
+Linux/Xvfb; sem homologação Windows ou CSI físico.

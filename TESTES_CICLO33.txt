@@ -1,0 +1,130 @@
+BASELINE
+...........................................................................................................
+----------------------------------------------------------------------
+Ran 107 tests in 2.074s
+
+OK
+REGRESSAO
+test_import_panel (test_app.AppFlow.test_import_panel) ... ok
+test_invalid_rate (test_app.AppFlow.test_invalid_rate) ... ok
+test_atomic (test_audit.AuditTest.test_atomic) ... ok
+test_duplicate_events (test_audit.AuditTest.test_duplicate_events) ... ok
+test_legacy (test_audit.AuditTest.test_legacy) ... ok
+test_tamper (test_audit.AuditTest.test_tamper) ... ok
+test_invalid (test_backup.BackupTest.test_invalid) ... ok
+test_missing (test_backup.BackupTest.test_missing) ... ok
+test_no_overwrite (test_backup.BackupTest.test_no_overwrite) ... ok
+test_restore_to_new_file (test_backup.BackupTest.test_restore_to_new_file) ... ok
+test_snapshot (test_backup.BackupTest.test_snapshot) ... ok
+test_publish_failure_preserves_source_and_cleans_temp (test_backup_safety.BackupSafety.test_publish_failure_preserves_source_and_cleans_temp) ... ok
+test_escape (test_batch_import.BatchTest.test_escape) ... ok
+test_origin (test_batch_import.BatchTest.test_origin) ... ok
+test_partial (test_batch_import.BatchTest.test_partial) ... ok
+test_repeat (test_batch_import.BatchTest.test_repeat) ... ok
+test_duplicate_keeps_first_provenance (test_bundle_import.BundleImportTests.test_duplicate_keeps_first_provenance) ... ok
+test_inventory (test_bundle_import.BundleImportTests.test_inventory) ... ok
+test_missing (test_bundle_import.BundleImportTests.test_missing) ... ok
+test_origin_mismatch (test_bundle_import.BundleImportTests.test_origin_mismatch) ... ok
+test_original_name_and_audit (test_bundle_import.BundleImportTests.test_original_name_and_audit) ... ok
+test_roundtrip (test_bundle_import.BundleImportTests.test_roundtrip) ... ok
+test_unknown (test_bundle_import.BundleImportTests.test_unknown) ... ok
+test_flow (test_bundle_waveform.WaveformBundle.test_flow) ... ok
+test_invalid_rate (test_bundle_waveform.WaveformBundle.test_invalid_rate) ... ok
+test_missing (test_bundle_waveform.WaveformBundle.test_missing) ... ok
+test_cleanup (test_capture_bundle.CaptureTests.test_cleanup) ... ok
+test_inside (test_capture_bundle.CaptureTests.test_inside) ... ok
+test_metadata (test_capture_bundle.CaptureTests.test_metadata) ... ok
+test_no_overwrite (test_capture_bundle.CaptureTests.test_no_overwrite) ... ok
+test_roundtrip (test_capture_bundle.CaptureTests.test_roundtrip) ... ok
+test_dashboard (test_dashboard.DashboardTests.test_dashboard) ... ok
+test_empty (test_dashboard.DashboardTests.test_empty) ... ok
+test_invalid (test_diagnostics.DiagnosticsTest.test_invalid) ... ok
+test_missing (test_diagnostics.DiagnosticsTest.test_missing) ... ok
+test_no_overwrite (test_diagnostics.DiagnosticsTest.test_no_overwrite) ... ok
+test_privacy (test_diagnostics.DiagnosticsTest.test_privacy) ... ok
+test_existing_report_prevents_import (test_gui_batch.GuiBatch.test_existing_report_prevents_import) ... ok
+test_partial_and_report (test_gui_batch.GuiBatch.test_partial_and_report) ... ok
+test_cancel_confirmation (test_gui_bundle_cancel.GuiBundleCancel.test_cancel_confirmation) ... ok
+test_cancel_first_metadata (test_gui_bundle_cancel.GuiBundleCancel.test_cancel_first_metadata) ... ok
+test_cancel_last_metadata (test_gui_bundle_cancel.GuiBundleCancel.test_cancel_last_metadata) ... ok
+test_waveform_to_panel (test_gui_bundle_e2e.GuiBundleE2E.test_waveform_to_panel) ... ok
+test_invalid_rate_then_retry (test_gui_bundle_errors.GuiBundleErrors.test_invalid_rate_then_retry) ... ok
+test_cancel_success_and_existing_destination (test_gui_diagnostics.GuiDiagnostics.test_cancel_success_and_existing_destination) ... ok
+test_backup_then_audit (test_gui_maintenance.MaintenanceTest.test_backup_then_audit) ... ok
+test_missing_db (test_gui_maintenance.MaintenanceTest.test_missing_db) ... ok
+test_no_overwrite (test_gui_maintenance.MaintenanceTest.test_no_overwrite) ... ok
+test_warning_status (test_gui_maintenance.MaintenanceTest.test_warning_status) ... ok
+test_export_and_rows (test_gui_route_review.GuiRouteReviewTests.test_export_and_rows) ... ok
+test_launch_and_cancel_bundle (test_gui_smoke.GuiSmoke.test_launch_and_cancel_bundle) ... ok
+test_alarm (test_history.HistoryTests.test_alarm) ... ok
+test_invalid (test_history.HistoryTests.test_invalid) ... ok
+test_order (test_history.HistoryTests.test_order) ... ok
+test_separation (test_history.HistoryTests.test_separation) ... ok
+test_tree (test_history.HistoryTests.test_tree) ... ok
+test_binary (test_inspect_export.InventoryTests.test_binary) ... ok
+test_inventory (test_inspect_export.InventoryTests.test_inventory) ... ok
+test_large_hash (test_inspect_export.InventoryTests.test_large_hash) ... ok
+test_neutral (test_inspect_export.InventoryTests.test_neutral) ... ok
+test_dc (test_mhm.Tests.test_dc) ... ok
+test_ingest (test_mhm.Tests.test_ingest) ... ok
+test_invalid (test_mhm.Tests.test_invalid) ... ok
+test_nyquist (test_mhm.Tests.test_nyquist) ... ok
+test_sine (test_mhm.Tests.test_sine) ... ok
+test_copy_and_repeat (test_migration.MigrationTest.test_copy_and_repeat) ... ok
+test_future_version (test_migration.MigrationTest.test_future_version) ... ok
+test_no_overwrite (test_migration.MigrationTest.test_no_overwrite) ... ok
+test_publication_failure (test_migration.MigrationTest.test_publication_failure) ... ok
+test_history_and_isolation (test_portal_admin.PortalAdmin.test_history_and_isolation) ... ok
+test_invalid (test_portal_admin.PortalAdmin.test_invalid) ... ok
+test_rollback (test_portal_admin.PortalAdmin.test_rollback) ... ok
+test_access (test_portal_store.PortalStore.test_access) ... ok
+test_invalid (test_portal_store.PortalStore.test_invalid) ... ok
+test_csrf (test_portal_web.PortalWeb.test_csrf) ... ok
+test_flow (test_portal_web.PortalWeb.test_flow) ... ok
+test_host (test_portal_web.PortalWeb.test_host) ... ok
+test_invalid (test_portal_web.PortalWeb.test_invalid) ... ok
+test_size (test_portal_web.PortalWeb.test_size) ... ok
+test_extra (test_receive_bundle.ReceiveTests.test_extra) ... ok
+test_limit (test_receive_bundle.ReceiveTests.test_limit) ... ok
+test_roundtrip (test_receive_bundle.ReceiveTests.test_roundtrip) ... ok
+test_tamper (test_receive_bundle.ReceiveTests.test_tamper) ... ok
+test_traversal (test_receive_bundle.ReceiveTests.test_traversal) ... ok
+test_empty (test_route_review.ReviewTests.test_empty) ... ok
+test_match_and_mismatch (test_route_review.ReviewTests.test_match_and_mismatch) ... ok
+test_missing_route (test_route_review.ReviewTests.test_missing_route) ... ok
+test_origin (test_route_review.ReviewTests.test_origin) ... ok
+test_scalar_separate (test_route_review.ReviewTests.test_scalar_separate) ... ok
+test_duplicate (test_route_store.RouteStoreTests.test_duplicate) ... ok
+test_existing_database (test_route_store.RouteStoreTests.test_existing_database) ... ok
+test_invalid_no_write (test_route_store.RouteStoreTests.test_invalid_no_write) ... ok
+test_roundtrip (test_route_store.RouteStoreTests.test_roundtrip) ... ok
+test_no_overwrite (test_routes.RoutesTest.test_no_overwrite) ... ok
+test_parameters (test_routes.RoutesTest.test_parameters) ... ok
+test_roundtrip (test_routes.RoutesTest.test_roundtrip) ... ok
+test_sequence (test_routes.RoutesTest.test_sequence) ... ok
+test_deleted (test_scalar_audit.ScalarAuditTests.test_deleted) ... ok
+test_gui_export (test_scalar_audit.ScalarAuditTests.test_gui_export) ... ok
+test_legacy (test_scalar_audit.ScalarAuditTests.test_legacy) ... ok
+test_modified (test_scalar_audit.ScalarAuditTests.test_modified) ... ok
+test_ok_and_duplicate (test_scalar_audit.ScalarAuditTests.test_ok_and_duplicate) ... ok
+test_rollback (test_scalar_audit.ScalarAuditTests.test_rollback) ... ok
+test_mixed_groups (test_scalar_dashboard.ScalarDashboardTests.test_mixed_groups) ... ok
+test_scalar_only (test_scalar_dashboard.ScalarDashboardTests.test_scalar_only) ... ok
+test_atomic_validation (test_scalar_history.ScalarTests.test_atomic_validation) ... ok
+test_filter (test_scalar_history.ScalarTests.test_filter) ... ok
+test_roundtrip (test_scalar_history.ScalarTests.test_roundtrip) ... ok
+test_timezone_required (test_scalar_history.ScalarTests.test_timezone_required) ... ok
+test_full_flow_unicode_spaces (test_windows_ready.WindowsReady.test_full_flow_unicode_spaces) ... ok
+test_launch_files (test_windows_ready.WindowsReady.test_launch_files) ... ok
+
+----------------------------------------------------------------------
+Ran 111 tests in 2.566s
+
+OK
+RECHECK
+...............................................................................................................
+----------------------------------------------------------------------
+Ran 111 tests in 3.532s
+
+OK
+Compilacao Python: OK

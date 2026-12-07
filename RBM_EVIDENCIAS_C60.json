@@ -1,0 +1,16 @@
+{
+  "demo": {
+    "files": 6,
+    "pages": 3525,
+    "eligible_tables": 6,
+    "unit_candidates": 429,
+    "other_printable": 429
+  },
+  "custdata": {
+    "files": 11,
+    "pages": 14431,
+    "eligible_tables": 7,
+    "unit_candidates": 450,
+    "other_printable": 450
+  }
+}

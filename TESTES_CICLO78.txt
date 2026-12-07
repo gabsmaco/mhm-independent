@@ -1,0 +1,6 @@
+Baseline C77: CRC ZIP OK; 563 passed, 95 subtests passed in 14.93s.
+Novos testes: 9 passed in 0.04s.
+Regressao Linux/Xvfb: 572 passed, 95 subtests passed in 15.83s.
+Recheck Linux/Xvfb: 572 passed, 95 subtests passed in 15.46s.
+Compilacao dos arquivos Python alterados: OK.
+Sem homologacao Windows, CSI fisico, calibracao WFV ou compatibilidade RPT.

@@ -1,0 +1,33 @@
+test_import_panel (test_app.AppFlow.test_import_panel) ... ok
+test_invalid_rate (test_app.AppFlow.test_invalid_rate) ... ok
+test_invalid (test_backup.BackupTest.test_invalid) ... ok
+test_missing (test_backup.BackupTest.test_missing) ... ok
+test_no_overwrite (test_backup.BackupTest.test_no_overwrite) ... ok
+test_snapshot (test_backup.BackupTest.test_snapshot) ... ok
+test_escape (test_batch_import.BatchTest.test_escape) ... ok
+test_origin (test_batch_import.BatchTest.test_origin) ... ok
+test_partial (test_batch_import.BatchTest.test_partial) ... ok
+test_repeat (test_batch_import.BatchTest.test_repeat) ... ok
+test_dashboard (test_dashboard.DashboardTests.test_dashboard) ... ok
+test_empty (test_dashboard.DashboardTests.test_empty) ... ok
+test_existing_report_prevents_import (test_gui_batch.GuiBatch.test_existing_report_prevents_import) ... ok
+test_partial_and_report (test_gui_batch.GuiBatch.test_partial_and_report) ... ok
+test_alarm (test_history.HistoryTests.test_alarm) ... ok
+test_invalid (test_history.HistoryTests.test_invalid) ... ok
+test_order (test_history.HistoryTests.test_order) ... ok
+test_separation (test_history.HistoryTests.test_separation) ... ok
+test_tree (test_history.HistoryTests.test_tree) ... ok
+test_binary (test_inspect_export.InventoryTests.test_binary) ... ok
+test_inventory (test_inspect_export.InventoryTests.test_inventory) ... ok
+test_large_hash (test_inspect_export.InventoryTests.test_large_hash) ... ok
+test_neutral (test_inspect_export.InventoryTests.test_neutral) ... ok
+test_dc (test_mhm.Tests.test_dc) ... ok
+test_ingest (test_mhm.Tests.test_ingest) ... ok
+test_invalid (test_mhm.Tests.test_invalid) ... ok
+test_nyquist (test_mhm.Tests.test_nyquist) ... ok
+test_sine (test_mhm.Tests.test_sine) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.255s
+
+OK

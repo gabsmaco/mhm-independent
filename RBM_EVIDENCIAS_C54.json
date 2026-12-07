@@ -1,0 +1,98 @@
+{
+  "demo_jet": {
+    ".mdb": {
+      "files": 4,
+      "status": {
+        "aligned": 4
+      },
+      "versions": {
+        "0": 4
+      },
+      "page_tags": {
+        "00": 5,
+        "01": 1656,
+        "02": 130,
+        "03": 46,
+        "04": 750,
+        "09": 1,
+        "05": 10,
+        "08": 4
+      },
+      "pages": 2602
+    },
+    ".dbz": {
+      "files": 2,
+      "status": {
+        "aligned": 2
+      },
+      "versions": {
+        "0": 2
+      },
+      "page_tags": {
+        "00": 15,
+        "01": 433,
+        "02": 120,
+        "03": 14,
+        "04": 341
+      },
+      "pages": 923
+    }
+  },
+  "customer_jet": {
+    ".mdb": {
+      "files": 9,
+      "status": {
+        "aligned": 9
+      },
+      "versions": {
+        "0": 9
+      },
+      "page_tags": {
+        "00": 59,
+        "01": 10135,
+        "02": 384,
+        "03": 168,
+        "04": 2689,
+        "05": 26,
+        "08": 7,
+        "09": 40
+      },
+      "pages": 13508
+    },
+    ".dbz": {
+      "files": 2,
+      "status": {
+        "aligned": 2
+      },
+      "versions": {
+        "0": 2
+      },
+      "page_tags": {
+        "00": 11,
+        "01": 437,
+        "02": 120,
+        "03": 14,
+        "04": 341
+      },
+      "pages": 923
+    }
+  },
+  "customer_rbm_sector_comparison": [
+    {
+      "block_size": 512,
+      "shared_prefix_bytes": 512,
+      "equal": 184714,
+      "changed": 1,
+      "left_only": 0,
+      "right_only": 0
+    },
+    {
+      "block_size": 512,
+      "shared_prefix_bytes": 0,
+      "equal": 47,
+      "changed": 996,
+      "left_only": 183672,
+      "right_only": 0
+    }
+  ]
+}

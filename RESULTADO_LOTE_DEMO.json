@@ -1,0 +1,15 @@
+[
+  {
+    "line": 2,
+    "status": "ok",
+    "id": 1,
+    "metrics": {
+      "rms": 1.414213562373095,
+      "rms_ac": 1.414213562373095,
+      "peak_to_peak": 4.0,
+      "dominant_hz": 50.0,
+      "dominant_peak": 2.0,
+      "resolution_hz": 1.0
+    }
+  }
+]

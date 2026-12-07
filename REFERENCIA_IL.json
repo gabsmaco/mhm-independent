@@ -1,0 +1,773 @@
+{
+  "source_sha256": "b00f3c645c130659a6c24c6e589d15d8c2d7bbba0839e152d5ed974f2f2ddf6d",
+  "records": [
+    {
+      "name": "RBMsuite/sys/AppBase.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 64,
+      "bodies": 58,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/BusObjects.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 5302,
+      "bodies": 4376,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "banco_rotas"
+    },
+    {
+      "name": "RBMsuite/sys/BusStructs.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 1450,
+      "bodies": 1279,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "banco_rotas"
+    },
+    {
+      "name": "RBMsuite/sys/CalcDefs.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 3,
+      "bodies": 3,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "calculos"
+    },
+    {
+      "name": "RBMsuite/sys/CalcLib.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 1673,
+      "bodies": 1415,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "calculos"
+    },
+    {
+      "name": "RBMsuite/sys/Controls.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 2074,
+      "bodies": 1948,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/Core.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 272,
+      "bodies": 212,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/CoreEx.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 1516,
+      "bodies": 1112,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/coreMHM.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 528,
+      "bodies": 251,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/csirbm32.dll",
+      "kind": "Nativo",
+      "machine": "014c",
+      "runtime": null,
+      "methods": 0,
+      "bodies": 0,
+      "export_count": 151,
+      "imports": [
+        "DAF42.dll",
+        "NAD42.dll",
+        "csiglob.dll",
+        "PCTREE32.dll",
+        "haspms32.dll",
+        "MPR.dll",
+        "mfc100.dll",
+        "MSVCR100.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "GDI32.dll",
+        "COMDLG32.dll",
+        "SHELL32.dll",
+        "COMCTL32.dll",
+        "SHLWAPI.dll",
+        "OLEAUT32.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/cvibdal.dll",
+      "kind": "Nativo",
+      "machine": "014c",
+      "runtime": null,
+      "methods": 0,
+      "bodies": 0,
+      "export_count": 268,
+      "imports": [
+        "csiglob.dll",
+        "MsgLog.dll",
+        "mfc100.dll",
+        "MSVCR100.dll",
+        "KERNEL32.dll",
+        "ole32.dll",
+        "OLEAUT32.dll"
+      ],
+      "group": "calculos"
+    },
+    {
+      "name": "RBMsuite/sys/DataEntityMgmt.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 418,
+      "bodies": 402,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "banco_rotas"
+    },
+    {
+      "name": "RBMsuite/sys/plugins/DataMgmt.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 438,
+      "bodies": 438,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "banco_rotas"
+    },
+    {
+      "name": "RBMsuite/sys/DataObjs.dll",
+      "kind": "Nativo",
+      "machine": "014c",
+      "runtime": null,
+      "methods": 0,
+      "bodies": 0,
+      "export_count": 1397,
+      "imports": [
+        "DAF42.dll",
+        "csiglob.dll",
+        "csirbm32.dll",
+        "mfc100.dll",
+        "MSVCR100.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "GDI32.dll",
+        "COMCTL32.dll",
+        "OLEAUT32.dll"
+      ],
+      "group": "banco_rotas"
+    },
+    {
+      "name": "RBMsuite/sys/plugins/DataTransferUI.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 2124,
+      "bodies": 2012,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/Db40.dll",
+      "kind": "Nativo",
+      "machine": "014c",
+      "runtime": null,
+      "methods": 0,
+      "bodies": 0,
+      "export_count": 1006,
+      "imports": [
+        "MsgLog.dll",
+        "ODBC32.dll",
+        "csiglob.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "GDI32.dll",
+        "ADVAPI32.dll",
+        "MSVCR100.dll"
+      ],
+      "group": "banco_rotas"
+    },
+    {
+      "name": "RBMsuite/sys/Device2120.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 1269,
+      "bodies": 1206,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/Device2130.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 664,
+      "bodies": 663,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/DeviceMHM.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 1802,
+      "bodies": 1359,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/DeviceSrvr.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 197,
+      "bodies": 197,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/Graph.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 184,
+      "bodies": 184,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "graficos_relatorios"
+    },
+    {
+      "name": "RBMsuite/sys/MdbConn.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 154,
+      "bodies": 144,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "banco_rotas"
+    },
+    {
+      "name": "RBMsuite/sys/MHMControls.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 774,
+      "bodies": 754,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/MhmEventLib.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 183,
+      "bodies": 170,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/MhmHelp.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 114,
+      "bodies": 114,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/MhmHelpDerivedCtrl.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 10,
+      "bodies": 10,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/MHMHelpUtility.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 14,
+      "bodies": 14,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/MHMReportManager.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 292,
+      "bodies": 291,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "graficos_relatorios"
+    },
+    {
+      "name": "RBMsuite/sys/reports/MHMReports.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 771,
+      "bodies": 766,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "graficos_relatorios"
+    },
+    {
+      "name": "RBMsuite/sys/plugins/Navigator.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 312,
+      "bodies": 293,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/PlotControlLib.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 2586,
+      "bodies": 2469,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "graficos_relatorios"
+    },
+    {
+      "name": "RBMsuite/sys/plotctrl.dll",
+      "kind": "Nativo",
+      "machine": "014c",
+      "runtime": null,
+      "methods": 0,
+      "bodies": 0,
+      "export_count": 257,
+      "imports": [
+        "mfc100.dll",
+        "MSVCR100.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "GDI32.dll",
+        "COMDLG32.dll",
+        "OLEAUT32.dll"
+      ],
+      "group": "graficos_relatorios"
+    },
+    {
+      "name": "RBMsuite/sys/plugins/Plotting.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 9092,
+      "bodies": 8385,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "graficos_relatorios"
+    },
+    {
+      "name": "RBMsuite/sys/PreferenceCommon.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 19,
+      "bodies": 19,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/Preferences.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 266,
+      "bodies": 262,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "infraestrutura"
+    },
+    {
+      "name": "RBMsuite/sys/RBMconn.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 1171,
+      "bodies": 1136,
+      "export_count": 0,
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCR100.dll",
+        "mscoree.dll"
+      ],
+      "group": "banco_rotas"
+    },
+    {
+      "name": "RBMsuite/sys/ReportCommon.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 501,
+      "bodies": 372,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "graficos_relatorios"
+    },
+    {
+      "name": "RBMsuite/sys/ReportGenerator.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 830,
+      "bodies": 821,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "graficos_relatorios"
+    },
+    {
+      "name": "RBMsuite/sys/plugins/Reporting.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 391,
+      "bodies": 391,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "graficos_relatorios"
+    },
+    {
+      "name": "RBMsuite/sys/ReportRepository.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 17,
+      "bodies": 16,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "graficos_relatorios"
+    },
+    {
+      "name": "RBMsuite/sys/plugins/RouteManagement.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 667,
+      "bodies": 658,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "banco_rotas"
+    },
+    {
+      "name": "RBMsuite/sys/SharedCalcBridge.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 588,
+      "bodies": 355,
+      "export_count": 272,
+      "imports": [
+        "MSVCR100.dll",
+        "KERNEL32.dll",
+        "mscoree.dll"
+      ],
+      "group": "calculos"
+    },
+    {
+      "name": "RBMsuite/sys/TopologyData.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 56,
+      "bodies": 56,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "banco_rotas"
+    },
+    {
+      "name": "RBMsuite/sys/TopologySrv.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 81,
+      "bodies": 81,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "banco_rotas"
+    },
+    {
+      "name": "RBMsuite/sys/transDat.dll",
+      "kind": "Nativo",
+      "machine": "014c",
+      "runtime": null,
+      "methods": 0,
+      "bodies": 0,
+      "export_count": 36,
+      "imports": [
+        "DAF42.dll",
+        "csiglob.dll",
+        "NAD42.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "OLEAUT32.dll",
+        "MSVCP100.dll",
+        "MSVCR100.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/transEx.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 235,
+      "bodies": 198,
+      "export_count": 0,
+      "imports": [
+        "MSVCR100.dll",
+        "KERNEL32.dll",
+        "SETUPAPI.dll",
+        "mscoree.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/transports.dll",
+      "kind": ".NET",
+      "machine": "014c",
+      "runtime": "v4.0.30319",
+      "methods": 415,
+      "bodies": 315,
+      "export_count": 0,
+      "imports": [
+        "mscoree.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/XFRALG.DLL",
+      "kind": "Nativo",
+      "machine": "014c",
+      "runtime": null,
+      "methods": 0,
+      "bodies": 0,
+      "export_count": 36,
+      "imports": [
+        "csiglob.dll",
+        "DAF42.dll",
+        "NAD42.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "OLEAUT32.dll",
+        "MSVCP100.dll",
+        "MSVCR100.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/XFRBAL.DLL",
+      "kind": "Nativo",
+      "machine": "014c",
+      "runtime": null,
+      "methods": 0,
+      "bodies": 0,
+      "export_count": 33,
+      "imports": [
+        "DAF42.dll",
+        "csiglob.dll",
+        "NAD42.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "OLEAUT32.dll",
+        "MSVCP100.dll",
+        "MSVCR100.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/XFRBAL2.DLL",
+      "kind": "Nativo",
+      "machine": "014c",
+      "runtime": null,
+      "methods": 0,
+      "bodies": 0,
+      "export_count": 36,
+      "imports": [
+        "DAF42.dll",
+        "csiglob.dll",
+        "NAD42.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "OLEAUT32.dll",
+        "MSVCP100.dll",
+        "MSVCR100.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/xfrdata.dll",
+      "kind": "Nativo",
+      "machine": "014c",
+      "runtime": null,
+      "methods": 0,
+      "bodies": 0,
+      "export_count": 33,
+      "imports": [
+        "DAF42.dll",
+        "csiglob.dll",
+        "NAD42.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "OLEAUT32.dll",
+        "MSVCP100.dll",
+        "MSVCR100.dll"
+      ],
+      "group": "transferencia"
+    },
+    {
+      "name": "RBMsuite/sys/XFRData2.dll",
+      "kind": "Nativo",
+      "machine": "014c",
+      "runtime": null,
+      "methods": 0,
+      "bodies": 0,
+      "export_count": 36,
+      "imports": [
+        "DAF42.dll",
+        "csiglob.dll",
+        "NAD42.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "OLEAUT32.dll",
+        "MSVCP100.dll",
+        "MSVCR100.dll"
+      ],
+      "group": "transferencia"
+    }
+  ]
+}

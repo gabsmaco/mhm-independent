@@ -1,0 +1,89 @@
+{
+  "sources_sha256": {
+    "MHM_Projeto_Ciclo48.zip": "92b43750fd4055a4ff31141bb13b4a3415785be0adde65358dc676f23c447c79",
+    "MHM_analise_IL(1).zip": "b00f3c645c130659a6c24c6e589d15d8c2d7bbba0839e152d5ed974f2f2ddf6d",
+    "MHM_DLLs_prioritarias(1).zip": "03a7bdd8145d74c78a4719aa28bd417817e1eacbc649a37dcd8bd52a52a5ee65",
+    "Markdown colado(1).md": "13ca043de0875beb605f5041bbe20c83c94341e4b7cf556e0bf03c0fd69e955e"
+  },
+  "index": {
+    "assembly": 41,
+    "class": 4936,
+    "method": 39517,
+    "instruction": 1230244
+  },
+  "header": {
+    "size": 16,
+    "endian": "little (BitConverter on x86 Windows)",
+    "fields": [
+      {
+        "offset": 0,
+        "size": 2,
+        "type": "uint16",
+        "meaning": "unknown",
+        "token": "0x060001d9"
+      },
+      {
+        "offset": 2,
+        "size": 4,
+        "type": "int32",
+        "meaning": "payload length",
+        "token": "0x060001db"
+      },
+      {
+        "offset": 6,
+        "size": 4,
+        "type": "int32",
+        "meaning": "signed command",
+        "token": "0x060001e1"
+      },
+      {
+        "offset": 10,
+        "size": 4,
+        "type": "int32",
+        "meaning": "parameter or error, context dependent",
+        "token": "0x060001e2"
+      },
+      {
+        "offset": 14,
+        "size": 2,
+        "type": "uint16",
+        "meaning": "FCS",
+        "token": "0x060001eb"
+      }
+    ]
+  },
+  "checksum": {
+    "scope": "first 14 bytes for positive command codes 8193–8197; other cases unknown",
+    "analyzer_token": "0x06000067",
+    "initializer_token": "0x06000068",
+    "table_field_tokens": [
+      "0x04000060",
+      "0x04000061"
+    ],
+    "raw_file_offsets": [
+      616,
+      872
+    ],
+    "candidate_fieldrva_record_file_offsets": [
+      33358,
+      33364
+    ],
+    "standard_poly_reflected": "0xA001",
+    "low_mismatches": [],
+    "high_mismatches": [
+      {
+        "index": 124,
+        "observed": 255,
+        "standard": 225
+      }
+    ],
+    "confidence": "static evidence; raw metadata record candidates not fully parsed; no capture"
+  },
+  "serial": {
+    "timeout_seconds": 1,
+    "token": "0x0600013a",
+    "evidence": "get_Timeout * 1000 -> SerialPort.set_ReadTimeout",
+    "data_bits": 8,
+    "read_write_buffers": 8192
+  }
+}

@@ -1,0 +1,4 @@
+Baseline ZIP C76 CRC OK; 553 passed, 95 subtests passed in 15.25s
+Regressão Linux/Xvfb: 563 passed, 95 subtests passed in 14.61s
+Recheck Linux/Xvfb: 563 passed, 95 subtests passed in 14.95s
+Compileall OK. Sem homologação Windows/CSI/OilView.

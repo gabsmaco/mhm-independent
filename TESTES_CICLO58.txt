@@ -1,0 +1,23 @@
+Ciclo 58 — Linux/Xvfb
+
+baseline
+----------------------------------------------------------------------
+Ran 246 tests in 8.376s
+
+OK
+
+regression
+----------------------------------------------------------------------
+Ran 259 tests in 7.465s
+
+OK
+
+recheck
+----------------------------------------------------------------------
+Ran 259 tests in 7.850s
+
+OK
+
+Compilacao OK. Arquivos anteriores preservados: 210
+Alteracoes: ESTADO_DO_PROJETO.md, README.md, diagnostics.py
+SHA256 rollback ciclo57: a5cb66a095b9e6318d32793514db2bb2e148abec8591c4a7246a327ce98dd5bd

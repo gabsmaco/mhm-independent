@@ -1,0 +1,10 @@
+test_dc (test_mhm.Tests.test_dc) ... ok
+test_ingest (test_mhm.Tests.test_ingest) ... ok
+test_invalid (test_mhm.Tests.test_invalid) ... ok
+test_nyquist (test_mhm.Tests.test_nyquist) ... ok
+test_sine (test_mhm.Tests.test_sine) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.016s
+
+OK

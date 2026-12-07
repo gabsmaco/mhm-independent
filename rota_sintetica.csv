@@ -1,0 +1,3 @@
+sequence,asset,point,unit,sample_rate_hz,samples
+1,DEMO,H,mm/s,1024,1024
+2,DEMO,V,mm/s,1024,1024

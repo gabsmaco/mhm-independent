@@ -1,0 +1,5 @@
+Baseline ZIP C75 CRC OK; pytest Linux/Xvfb 541 passed, 86 subtests passed in 14.71s.
+12 novos testes unittest: OK.
+Regressao pytest Linux/Xvfb: 553 passed, 95 subtests passed in 14.52s.
+Recheck pytest Linux/Xvfb: 553 passed, 95 subtests passed in 14.57s.
+Compileall OK. CLI demo exercitado. Sem homologacao Windows ou CSI fisico.

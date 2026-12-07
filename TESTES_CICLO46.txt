@@ -1,0 +1,39 @@
+Baseline
+...................................................................................................................................................
+----------------------------------------------------------------------
+Ran 147 tests in 6.876s
+
+OK
+Teste antes da correção
+test_constant_decimal (test_fft_reference.FFTReference.test_constant_decimal) ... FAIL
+test_direct_dft_even_and_odd (test_fft_reference.FFTReference.test_direct_dft_even_and_odd) ... ok
+test_parseval (test_fft_reference.FFTReference.test_parseval) ... ok
+test_two_tones_with_offset (test_fft_reference.FFTReference.test_two_tones_with_offset) ... ok
+
+======================================================================
+FAIL: test_constant_decimal (test_fft_reference.FFTReference.test_constant_decimal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/mhm46/test_fft_reference.py", line 39, in test_constant_decimal
+    self.assertIsNone(m['dominant_hz'])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 28.57142857142857 is not None
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+FAILED (failures=1)
+Regressão
+.......................................................................................................................................................
+----------------------------------------------------------------------
+Ran 151 tests in 6.456s
+
+OK
+Recheck
+.......................................................................................................................................................
+----------------------------------------------------------------------
+Ran 151 tests in 6.518s
+
+OK
+Python 3.13.5
+2.3.5

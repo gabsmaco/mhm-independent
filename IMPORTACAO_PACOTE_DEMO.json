@@ -1,0 +1,54 @@
+{
+  "inventory": {
+    "schema": 1,
+    "metadata": {
+      "origin": "synthetic",
+      "device_model": "demo",
+      "software_version": "demo",
+      "export_operation": "demo"
+    },
+    "files": [
+      {
+        "path": "exports/history.csv",
+        "size_bytes": 152,
+        "sha256": "b4b4bb70944557d19a61daa24e027970ecd21bf7105e9af59a9f4ad35f31eb18",
+        "kind": "unknown",
+        "text_kind": "neutral_scalar_csv"
+      }
+    ],
+    "note": "Integridade interna verificada; origem declarada, formato CSI não confirmado"
+  },
+  "import": {
+    "accepted": 2,
+    "inserted": 2,
+    "sha256": "b4b4bb70944557d19a61daa24e027970ecd21bf7105e9af59a9f4ad35f31eb18",
+    "member": "exports/history.csv",
+    "origin": "synthetic"
+  },
+  "rows": [
+    {
+      "asset": "DEMO",
+      "point": "H",
+      "timestamp": "2026-11-25T15:00:00+00:00",
+      "unit": "mm/s",
+      "metric": "rms",
+      "value": 1.2,
+      "synthetic": 1,
+      "sha256": "b4b4bb70944557d19a61daa24e027970ecd21bf7105e9af59a9f4ad35f31eb18",
+      "source_line": 2,
+      "source_name": "neutral_scalar.csv"
+    },
+    {
+      "asset": "DEMO",
+      "point": "H",
+      "timestamp": "2026-11-26T15:00:00+00:00",
+      "unit": "mm/s",
+      "metric": "rms",
+      "value": 1.4,
+      "synthetic": 1,
+      "sha256": "b4b4bb70944557d19a61daa24e027970ecd21bf7105e9af59a9f4ad35f31eb18",
+      "source_line": 3,
+      "source_name": "neutral_scalar.csv"
+    }
+  ]
+}

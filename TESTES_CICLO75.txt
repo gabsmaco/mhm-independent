@@ -1,0 +1,4 @@
+Baseline C74 unittest: 530 passed in 13.899s.
+Regressao pytest Linux/Xvfb: 541 passed, 86 subtests passed in 15.77s
+Recheck pytest Linux/Xvfb: 541 passed, 86 subtests passed in 14.74s
+Compileall OK. 11 novos testes.

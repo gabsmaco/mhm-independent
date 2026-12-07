@@ -1,0 +1,6 @@
+{
+  "version": "0.39.0",
+  "status": "ok",
+  "check": "gui_mapped",
+  "synthetic": true
+}

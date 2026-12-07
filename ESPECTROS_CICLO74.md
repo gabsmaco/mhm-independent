@@ -1,0 +1,4 @@
+# Ciclo 74 — laboratório espectral independente
+Baseline ciclo 73: 519 testes OK com Xvfb. Sem display, a primeira execução falhou. Regressão: 525 testes OK. Recheck: ver TESTES_CICLO74.txt.
+Novos recursos: ganho coerente, largura equivalente de ruído (ENBW) em bins e Hz, RMS por banda via integração da PSD unilateral. Limites inclusivos por centro de bin, sem interpolação; bandas adjacentes podem compartilhar um bin. RMS de PSD janelada representa energia corrigida pela janela, não necessariamente RMS bruto de um sinal arbitrário.
+Testes sintéticos: janela retangular, fórmula fechada Hann simétrica, dois tons, Parseval ímpar, DC/Nyquist, entradas inválidas. Não houve nova análise de IL bruto, que não estava montado nesta rodada. Não há equivalência original nem validação física CSI. Windows não homologado. Motor e portal preservados. Rollback: ZIP ciclo 73.

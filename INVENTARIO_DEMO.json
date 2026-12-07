@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "name": "amostra_sintetica.csv",
+      "size_bytes": 26117,
+      "sha256": "770225a98e9202d275e0b271efc2841dfe19586f455eaa934692f4af97c55d8d",
+      "kind": "neutral_csv_candidate",
+      "header": [
+        "value"
+      ],
+      "relative_path": "amostra_sintetica.csv"
+    }
+  ],
+  "note": "Assinaturas e candidatos, nao formatos CSI confirmados"
+}

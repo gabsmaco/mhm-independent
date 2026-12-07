@@ -1,0 +1,26 @@
+[
+  {
+    "asset": "DEMO",
+    "point": "H",
+    "timestamp": "2026-11-25T15:00:00+00:00",
+    "unit": "mm/s",
+    "metric": "rms",
+    "value": 1.2,
+    "synthetic": 1,
+    "sha256": "b4b4bb70944557d19a61daa24e027970ecd21bf7105e9af59a9f4ad35f31eb18",
+    "source_line": 2,
+    "source_name": "escalares_demo.csv"
+  },
+  {
+    "asset": "DEMO",
+    "point": "H",
+    "timestamp": "2026-11-26T15:00:00+00:00",
+    "unit": "mm/s",
+    "metric": "rms",
+    "value": 1.4,
+    "synthetic": 1,
+    "sha256": "b4b4bb70944557d19a61daa24e027970ecd21bf7105e9af59a9f4ad35f31eb18",
+    "source_line": 3,
+    "source_name": "escalares_demo.csv"
+  }
+]

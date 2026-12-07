@@ -1,0 +1,9 @@
+# Ciclo 58 — registros Jet 3 mistos
+Base verificada: ciclo 57. Novo laboratório independente `jet_variable_lab.py`.
+
+- Interpreta limites de campos variáveis e fim de dados em registros de esquema atual, com máscara de nulos e tabela de saltos de 256 bytes. Exige limites coerentes e interpretação única. Ignora páginas com diretórios inválidos e linhas sinalizadas; não recupera linhas excluídas. Examina apenas campos numéricos fixos em registros mistos, sem interpretar texto, campos variáveis, memo, OLE ou valores de cliente na saída.
+- Referência pública: https://github.com/mdbtools/mdbtools/blob/dev/HACKING.md (Jet3 Row Definition). Implementação independente. Não trata credenciais, criptografia ou licenciamento.
+- Execução em 17 arquivos MDB/DBZ, 6 de demonstração e 11 de CustData, abertos somente para leitura: 85 definições elegíveis de 86 candidatas; 3.302 registros mistos com trailer coerente, 7.244 slots variáveis delimitados e 7.084 células numéricas fixas finitas (6.055 associações, 1.026 rotação, 3 campos classificados por nome como data/hora). 22 células nulas, 28 registros sinalizados ignorados, 2 diretórios inválidos. Contagens não deduplicadas; significado industrial não comprovado. Nenhum registro com 256 bytes ou mais entre os aceitos; saltos longos testados apenas com dados sintéticos. Não são medições RMS/amplitude confirmadas. Nenhum valor ou banco bruto distribuído.
+- Não há validação de catálogo ativo, mapas de alocação ou comparação com leitor Jet independente. Não usar em produção. Próximos passos: cruzar catálogo/uso de páginas, identificar unidades e decodificar campos variáveis selecionados, comparar com referências verificáveis; RBM proprietário e CSI físico continuam pendentes.
+
+Uso local: `python jet_variable_lab.py arquivo.mdb`. Sem dependências novas. Motor, SQLite, UI e portal preservados.

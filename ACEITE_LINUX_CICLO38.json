@@ -1,0 +1,18 @@
+{
+  "version": "0.38.0",
+  "status": "ok",
+  "benchmark": {
+    "synthetic": true,
+    "system": "Linux",
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "sqlite": "3.46.1",
+    "samples_per_record": 1024,
+    "records": 3,
+    "database_bytes": 77824,
+    "backup_bytes": 77824,
+    "import_seconds": 0.01250622600002771,
+    "audit_seconds": 0.00031681100000469087,
+    "backup_seconds": 0.002163434999999936
+  }
+}

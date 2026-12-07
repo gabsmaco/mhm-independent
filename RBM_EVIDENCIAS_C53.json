@@ -1,0 +1,134 @@
+{
+  "scope": "aggregate only; customer directory is not proof of real field origin",
+  "custdata": {
+    ".mdb": {
+      "count": 9,
+      "matches_demo": 3,
+      "jet_signature": 9,
+      "even_size": 9
+    },
+    ".dbz": {
+      "count": 2,
+      "matches_demo": 1,
+      "jet_signature": 2,
+      "even_size": 2
+    },
+    ".env": {
+      "count": 1,
+      "matches_demo": 1,
+      "jet_signature": 0,
+      "even_size": 1
+    },
+    ".orb": {
+      "count": 2,
+      "matches_demo": 1,
+      "jet_signature": 0,
+      "even_size": 1
+    },
+    ".ore": {
+      "count": 2,
+      "matches_demo": 2,
+      "jet_signature": 0,
+      "even_size": 0
+    },
+    ".rbm": {
+      "count": 2,
+      "matches_demo": 0,
+      "jet_signature": 0,
+      "even_size": 2
+    },
+    ".ttt": {
+      "count": 6,
+      "matches_demo": 6,
+      "jet_signature": 0,
+      "even_size": 6
+    },
+    ".wfv": {
+      "count": 13,
+      "matches_demo": 13,
+      "jet_signature": 0,
+      "even_size": 13
+    },
+    "._rb": {
+      "count": 2,
+      "matches_demo": 0,
+      "jet_signature": 0,
+      "even_size": 2
+    },
+    "._re": {
+      "count": 2,
+      "matches_demo": 2,
+      "jet_signature": 0,
+      "even_size": 2
+    }
+  },
+  "demo": {
+    "format": 1,
+    "status": "triage_only",
+    "by_extension": {
+      ".mdb": {
+        "count": 4,
+        "matches_reference": 0,
+        "jet_signature": 4,
+        "even_size": 4
+      },
+      ".rbm": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 1
+      },
+      ".dbz": {
+        "count": 2,
+        "matches_reference": 0,
+        "jet_signature": 2,
+        "even_size": 2
+      },
+      ".ore": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 0
+      },
+      ".env": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 1
+      },
+      "._re": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 1
+      },
+      ".orb": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 0
+      },
+      "._rb": {
+        "count": 1,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 1
+      },
+      ".ttt": {
+        "count": 6,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 6
+      },
+      ".wfv": {
+        "count": 13,
+        "matches_reference": 0,
+        "jet_signature": 0,
+        "even_size": 13,
+        "big_candidate": 4,
+        "little_candidate": 9
+      }
+    }
+  },
+  "physical_validation": false
+}

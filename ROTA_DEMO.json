@@ -1,0 +1,22 @@
+{
+  "format": "mhm-neutral-route-v1",
+  "source_sha256": "aad75640a3d6a0ddca4d8119ffc6836a494559475c26c3d84a2927af95f23f79",
+  "points": [
+    {
+      "sequence": 1,
+      "asset": "DEMO",
+      "point": "H",
+      "unit": "mm/s",
+      "sample_rate_hz": 1024.0,
+      "samples": 1024
+    },
+    {
+      "sequence": 2,
+      "asset": "DEMO",
+      "point": "V",
+      "unit": "mm/s",
+      "sample_rate_hz": 1024.0,
+      "samples": 1024
+    }
+  ]
+}

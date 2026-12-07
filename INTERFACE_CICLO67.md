@@ -1,0 +1,7 @@
+# Ciclo 67 — Central de operações local
+
+Entrada opcional: `python suite.py` ou `iniciar_central_windows.cmd` após instalar as dependências. `--db caminho.sqlite` e `--declared-real` definem o contexto inicial; a origem padrão é sintética. O seletor de banco não cria nem modifica arquivos.
+
+A central possui menu, atalhos, catálogo de 24 entradas (23 módulos/áreas e portal), estado e descrição explícitos. Abre o importador e a área de análise em janelas filhas no mesmo processo Tk. Rotas, backup, auditoria, painel HTML e importação neutra são acessados pelo importador existente. O portal permanece separado; a entrada de suporte mostra instruções, não inicia servidor. Módulos pendentes não têm botão ativo. Não há nova comunicação física.
+
+As ferramentas recebem uma cópia do contexto inicial; mudanças posteriores dentro de uma ferramenta não são propagadas à central. Ao reabrir um contexto previamente aberto, a central traz a janela existente à frente; confira o banco e origem exibidos dentro da ferramenta antes de operar. Feche a janela para receber novamente o contexto inicial. A central não grava no banco; o importador pode gravar mediante ações explícitas, enquanto a área de análise permanece somente leitura. Não há fusão de todas as ferramentas em uma única aba, nem novo instalador executável. O script de build anterior ainda empacota o importador, não a central. Sem nova análise de dados de clientes, sem novos dados proprietários no pacote. Testes Linux/Xvfb, não Windows. Nenhuma nova dependência de instalação.

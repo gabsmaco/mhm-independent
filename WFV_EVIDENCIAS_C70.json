@@ -1,0 +1,19 @@
+{
+  "references": 13,
+  "absent": 0,
+  "multiple": 0,
+  "other_layout": 0,
+  "matching_layout": 13,
+  "word128_one_or_two": 13,
+  "word152_one": 13,
+  "ttt_present": 6,
+  "ttt_absent": 7,
+  "word172_nonzero_with_ttt": 6,
+  "word172_zero_without_ttt": 7,
+  "word180_nonzero_with_ttt": 6,
+  "word180_zero_without_ttt": 7,
+  "flag171_one_without_ttt": 3,
+  "demo_exports_verified": 13,
+  "candidate_words_exported": 2240000,
+  "physical_metadata_confirmed": false
+}

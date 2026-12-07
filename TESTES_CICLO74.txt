@@ -1,0 +1,4 @@
+Baseline C73: 519 testes e 86 subtestes, reexecutados antes do laboratorio.
+Regressao: 530 passed, 86 subtests passed in 14.13s
+Recheck: 530 passed, 86 subtests passed in 15.31s
+Compileall OK. Linux/Xvfb. Nenhum arquivo anterior removido.

@@ -1,0 +1,6 @@
+asset,point,timestamp,analyte,unit,value,synthetic
+DEMO,REDUTOR,2026-11-01T00:00:00Z,Fe,ppm,10,true
+DEMO,REDUTOR,2026-11-11T00:00:00Z,Fe,ppm,20,true
+DEMO,REDUTOR,2026-11-21T00:00:00Z,Fe,ppm,35,true
+DEMO,REDUTOR,2026-11-01T00:00:00Z,viscosidade,mm2/s,100,true
+DEMO,REDUTOR,2026-11-21T00:00:00Z,viscosidade,mm2/s,104,true
