@@ -142,3 +142,13 @@ class LegacyMigrationLogging(unittest.TestCase):
         import migration
         with self.assertRaises(FileNotFoundError): migration.migrate(self.d / 'nope.sqlite', self.d / 'c.sqlite')
         self.assertEqual(self.codes(), ['MHM-5003'])
+
+
+class BundleRejectionLogging(unittest.TestCase):
+    def test_bad_bundle_is_logged_once_without_its_path_and_still_raises(self):
+        import alert_log as al, receive_bundle
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / 'a.log'; al.configure(log); self.addCleanup(al.reset); bad = Path(d) / 'segredo-cliente.zip'; bad.write_bytes(b'not a zip')
+            with self.assertRaises(Exception): receive_bundle.verify(bad)
+            recs = [json.loads(l) for l in log.read_text().splitlines()]
+            self.assertEqual([r['code'] for r in recs], ['MHM-2002']); self.assertNotIn('segredo-cliente', log.read_text())
