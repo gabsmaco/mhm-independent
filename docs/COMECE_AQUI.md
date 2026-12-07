@@ -43,6 +43,7 @@ O Windows ainda não foi validado em máquina real (ver `docs/PLANO_NATAL.md`).
 | Central (abre todas as ferramentas) | `python suite.py --db demo.sqlite` |
 | Importador | `python app.py` |
 | Gerar o banco de **demonstração sintético** (3 ativos, 6 pontos, 20 dias; um rolamento degrada até CRÍTICO) | `python demo_data.py demo.sqlite` (determinístico; recusa nome existente; ~2 s, ~10 MB) |
+| Abrir a **nova interface web local** (somente leitura; ver `docs/UX_SPIKE.md`) | `python -m webui.server --db demo.sqlite --open` |
 | Importar uma forma de onda pela linha de comando | `python mhm.py amostra_sintetica.csv --db demo.sqlite --asset DEMO --point H --fs 1024 --unit mm/s --timestamp 2026-11-25T12:00:00-03:00 --synthetic --spectrum espectro_saida.csv` |
 | Painel HTML | `python dashboard.py --db demo.sqlite --output painel.html` |
 | Relatório técnico | `python technical_report.py --db demo.sqlite --asset DEMO --point H --unit mm/s --origin synthetic --format html --output relatorio.html` |

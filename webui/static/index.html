@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MHM independente — análise</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header>
+  <h1>MHM independente</h1>
+  <div id="origin" class="badge" role="status" aria-live="polite">Origem: carregando…</div>
+  <label class="inline">Origem dos dados
+    <select id="origin-select"><option value="synthetic">Sintética</option><option value="declared-real">Declarada pelo operador (não verificada)</option></select>
+  </label>
+  <button id="theme" type="button" aria-pressed="false">Tema escuro</button>
+</header>
+<div class="layout">
+  <nav aria-label="Ativos e pontos">
+    <h2>Ativos e pontos</h2>
+    <ul id="tree" role="tree" aria-label="Ativos, pontos e unidades"></ul>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="status" role="status" aria-live="polite" class="status">Carregando…</div>
+    <section class="controls" aria-label="Parâmetros">
+      <label>Limite de atenção (RMS)<input id="warning" type="number" step="any" min="0" inputmode="decimal"></label>
+      <label>Limite crítico (RMS)<input id="danger" type="number" step="any" min="0" inputmode="decimal"></label>
+      <label>Janela do espectro
+        <select id="window"><option value="hann">Hann</option><option value="rectangular">Retangular</option><option value="hamming">Hamming</option><option value="flattop">Flattop</option></select>
+      </label>
+    </section>
+    <h2 id="title">Selecione um ponto</h2>
+    <section class="card" aria-labelledby="t-trend"><h3 id="t-trend">Tendência (RMS)</h3>
+      <canvas id="c-trend" tabindex="0" aria-describedby="r-trend h-trend" aria-label="Gráfico de tendência RMS"></canvas>
+      <p id="h-trend" class="hint">Setas ← → movem o cursor; Enter seleciona a medição; + e − dão zoom; 0 restaura. Roda do mouse dá zoom; arraste para mover.</p>
+      <p id="r-trend" class="readout" aria-live="polite"></p></section>
+    <section class="card" aria-labelledby="t-wave"><h3 id="t-wave">Forma de onda (envelope mín/máx)</h3>
+      <canvas id="c-wave" tabindex="0" aria-describedby="r-wave" aria-label="Gráfico da forma de onda"></canvas>
+      <p id="r-wave" class="readout" aria-live="polite"></p></section>
+    <section class="card" aria-labelledby="t-spec"><h3 id="t-spec">Espectro</h3>
+      <canvas id="c-spec" tabindex="0" aria-describedby="r-spec n-spec" aria-label="Gráfico do espectro"></canvas>
+      <p id="r-spec" class="readout" aria-live="polite"></p>
+      <p id="n-spec" class="hint"></p></section>
+    <p class="foot">Protótipo não homologado. Somente leitura. Cálculo e janelas da engine Python/NumPy do projeto; nenhum valor foi validado fisicamente.</p>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

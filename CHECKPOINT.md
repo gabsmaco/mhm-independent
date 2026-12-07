@@ -111,3 +111,10 @@
 - Medido: 120 medições em 2,2 s e 9,9 MB; auditoria `ok`; relatório gerado. **Dado para P2-7:** o painel HTML dessa base levou 2,8 s e gerou 6,4 MB (cresce com a quantidade de medições).
 - Correção de rota: a primeira calibração da degradação deixava o ponto com falha em RMS ≈ 2,9, abaixo do limite de 3; o teste inicial só passava por acaso. Aumentei a degradação, endureci o teste (exige NORMAL → ATENÇÃO → CRÍTICO, sem melhora) e confirmei antes de commitar.
 - Testes: `test_demo_data.py` (8 casos). Suíte: **654 testes**.
+
+### Entrega 10 — spike da nova UX: UI web local (`webui/`), `docs/UX_SPIKE.md`
+- `webui/api.py` (puro, sem Tk, sem escrita), `webui/server.py` (loopback, só GET, `Host` checado, CSP estrito, estáticos em lista fixa, erros JSON sem traceback) e `webui/static/` (HTML, CSS claro/escuro, JS sem dependências): árvore de ativos, tendência com limites e estados em forma e cor, forma de onda, espectro com janela selecionável, zoom, arraste, cursor, teclado, estados de carga e erro. Origem, unidade e janela sempre visíveis.
+- **Medido** (120 medições): 9–17 ms por requisição de dados, 45–50 KiB por gráfico; o painel HTML estático da mesma base levou 2,8 s e 6,4 MB.
+- Testes: `test_webui_api.py` (8), `test_webui_server.py` (9), `test_webui_static.py` (7).
+- **Limite principal: a interface JS nunca foi executada em navegador.** Não há navegador nem Node na VM. Duas instalações de ferramentas de verificação (Chromium via Playwright e o verificador de sintaxe `esprima`) foram **negadas pelo ambiente**; não contornei. Verificado: API, servidor, balanceamento do JS, ausência de sinks perigosos, ids e acessibilidade básica. **Não verificado:** renderização e interação. Defeito achado por revisão de código e corrigido: série vazia deixava `view` nulo e travava o primeiro movimento do mouse.
+- Alternativas (Qt, Electron/Tauri) **não foram prototipadas**; a comparação delas é qualitativa e está rotulada assim.
