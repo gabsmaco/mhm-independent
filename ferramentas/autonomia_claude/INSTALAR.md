@@ -6,7 +6,7 @@ Este arquivo instala um *Stop hook*. Toda vez que o Claude Code tentar encerrar 
 ```bash
 git fetch origin ferramentas/autonomia-claude
 mkdir -p .claude
-git show origin/ferramentas/autonomia-claude:ferramentas/autonomia_claude/settings.local.json > .claude/settings.local.json
+git show FETCH_HEAD:ferramentas/autonomia_claude/settings.local.json > .claude/settings.local.json
 grep -qxF '.claude/settings.local.json' .git/info/exclude || echo '.claude/settings.local.json' >> .git/info/exclude
 rm -f ~/PARAR_CLAUDE
 python3 -m json.tool .claude/settings.local.json > /dev/null && echo "hook instalado"
