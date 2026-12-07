@@ -75,3 +75,10 @@
 - Linhas órfãs já existentes **não são apagadas nem bloqueiam** novas importações; continuam visíveis em `PRAGMA foreign_key_check` e no diagnóstico. Limpeza fica para decisão explícita do titular.
 - Testes novos: `test_foreign_keys.py` (3 casos; 2 falhavam antes). Suíte: **618 testes e 95 subtestes aprovados**.
 - Próximo: proposta de esquema v2 (P1-1/P1-2) como documento para revisão, sem aplicar a bancos existentes; depois matriz de paridade funcional.
+
+### Entrega 4 — esquema v2 (P1-1 e P1-2), opt-in
+- Novo `migration_v2.py`: `plan()` (somente leitura) e `migrate_v2()` (cópia migrada, origem intocada). Timestamp em UTC mais `timestamp_original`, `user_version=2` para o banco inteiro, índices v2 por tabela presente.
+- Colisões e timestamps inválidos são **relatados e bloqueiam a publicação**; nada é removido. Verificação de conteúdo idêntico (SHA-256) e auditoria escalar idêntica antes de publicar.
+- `mhm.ingest` normaliza para UTC e guarda o original **somente** em bancos v2; bancos v1 mantêm o comportamento antigo.
+- Doc: `docs/ESQUEMA_V2.md`. Testes: `test_migration_v2.py` (11 casos). Suíte: **629 testes e 95 subtestes aprovados**.
+- **Não aplicado a nenhum banco existente.** Decisão pendente de revisão: criar bancos novos já em v2.

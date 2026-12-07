@@ -43,7 +43,11 @@ def ingest(db, path, asset, point, fs, unit, timestamp, synthetic=False, source_
     digest=hashlib.sha256(raw).hexdigest()
     with closing(connect(db)) as c, c:
         c.execute('CREATE TABLE IF NOT EXISTS measurements(id INTEGER PRIMARY KEY, asset TEXT, point TEXT, timestamp TEXT, fs REAL, unit TEXT, synthetic INTEGER, sha256 TEXT, waveform BLOB, metrics TEXT, UNIQUE(asset,point,timestamp,fs,unit,synthetic,sha256))')
-        c.execute('INSERT OR IGNORE INTO measurements(asset,point,timestamp,fs,unit,synthetic,sha256,waveform,metrics) VALUES(?,?,?,?,?,?,?,?,?)',(asset,point,timestamp,fs,unit,int(synthetic),digest,raw,json.dumps(metrics,allow_nan=False)))
+        # Schema v2 (see migration_v2): store UTC so equal instants deduplicate, and keep the text as typed.
+        v2='timestamp_original' in {r[1] for r in c.execute('PRAGMA table_info(measurements)')}
+        original=timestamp
+        if v2: timestamp=utc_timestamp(timestamp)
+        c.execute('INSERT OR IGNORE INTO measurements(asset,point,timestamp,fs,unit,synthetic,sha256,waveform,metrics'+(',timestamp_original' if v2 else '')+') VALUES(?,?,?,?,?,?,?,?,?'+(',?' if v2 else '')+')',(asset,point,timestamp,fs,unit,int(synthetic),digest,raw,json.dumps(metrics,allow_nan=False))+((original,) if v2 else ()))
         id=c.execute('SELECT id FROM measurements WHERE asset=? AND point=? AND timestamp=? AND fs=? AND unit=? AND synthetic=? AND sha256=?',(asset,point,timestamp,fs,unit,int(synthetic),digest)).fetchone()[0]
         c.execute("""CREATE TABLE IF NOT EXISTS import_audit(
             event_id INTEGER PRIMARY KEY, measurement_id INTEGER NOT NULL REFERENCES measurements(id),
