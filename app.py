@@ -21,50 +21,8 @@ from route_review import review
 from bundle_import import inventory, import_scalar, import_waveform
 
 
-def import_measurement(db, path, asset, point, fs, unit, timestamp, synthetic):
-    return ingest(db, path, asset.strip(), point.strip(), float(fs), unit.strip(), timestamp.strip(), synthetic)
-
-
-def export_panel(db, output, synthetic):
-    content = render(db, synthetic)
-    with open(output, 'x', encoding='utf-8') as f:
-        f.write(content)
-
-
-def import_batch(db, manifest, output):
-    # Reserve the report before changing the database; never overwrite a report.
-    with open(output, 'x', encoding='utf-8') as f:
-        results = run_batch(db, manifest)
-        json.dump(results, f, ensure_ascii=False, indent=2)
-    return sum(r['status']=='ok' for r in results), sum(r['status']=='error' for r in results)
-
-
-def export_audit(db, output):
-    with closing(sqlite3.connect(Path(db).resolve().as_uri()+'?mode=ro',uri=True)) as c:
-        tables={r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-    results = verify(db) if 'measurements' in tables else []
-    results += verify_scalars(db)
-    counts = dict(Counter(row['status'] for row in results))
-    with open(output, 'x', encoding='utf-8') as f:
-        json.dump({'counts': counts, 'records': results}, f, ensure_ascii=False, indent=2)
-    return counts
-
-
-def export_route_review(db, route_id, synthetic, output):
-    result = review(db, route_id, synthetic)
-    save_review_result(result, output)
-    return result
-
-
-def save_review_result(result, output):
-    with open(output, 'x', encoding='utf-8') as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
-
-
-def review_rows(result):
-    return [(p['sequence'], p['asset'], p['point'], p['unit'],
-             len(p['compatible_waveform_ids']), len(p['incompatible_waveform_ids']),
-             p['scalar_records']) for p in result['points']]
+from app_core import (import_measurement, export_panel, import_batch, export_audit,  # noqa: F401  (pure core; re-exported for the GUI and callers)
+                      export_route_review, save_review_result, review_rows)
 
 
 def main(smoke=False, root=None, initial_db=None, initial_synthetic=True, run_loop=True):

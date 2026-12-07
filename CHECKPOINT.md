@@ -118,3 +118,10 @@
 - Testes: `test_webui_api.py` (8), `test_webui_server.py` (9), `test_webui_static.py` (7).
 - **Limite principal: a interface JS nunca foi executada em navegador.** Não há navegador nem Node na VM. Duas instalações de ferramentas de verificação (Chromium via Playwright e o verificador de sintaxe `esprima`) foram **negadas pelo ambiente**; não contornei. Verificado: API, servidor, balanceamento do JS, ausência de sinks perigosos, ids e acessibilidade básica. **Não verificado:** renderização e interação. Defeito achado por revisão de código e corrigido: série vazia deixava `view` nulo e travava o primeiro movimento do mouse.
 - Alternativas (Qt, Electron/Tauri) **não foram prototipadas**; a comparação delas é qualitativa e está rotulada assim.
+
+### Entrega 11 — P2-6 (núcleo sem Tkinter)
+- A auditoria dizia que 20 módulos de teste falhavam sem Tk. Medido: **só `app.py` misturava** funções puras (importar, exportar painel, auditoria, revisão de rota) com a GUI; os demais módulos de domínio já importavam sem Tk.
+- Novo `app_core.py` com essas funções; `app.py` as reexporta (mesmos objetos, verificado por teste), então GUI e importadores não mudam. `test_scalar_audit` e `test_scalar_dashboard` passaram a importar de `app_core` (só o caminho do import; nenhum teste foi removido ou enfraquecido).
+- `test_core_headless.py`: importa 25 módulos do núcleo e roda um fluxo completo (importar → painel → auditoria) em subprocesso com Tkinter bloqueado. 3 falhavam antes (sem `app_core`).
+- Simulando ausência de Tk e excluindo os testes de GUI: **575 testes do núcleo passam**; os restantes são de GUI e exigem Tk e display.
+- Suíte completa: **681 testes e 175 subtestes aprovados**.
