@@ -82,3 +82,10 @@
 - `mhm.ingest` normaliza para UTC e guarda o original **somente** em bancos v2; bancos v1 mantêm o comportamento antigo.
 - Doc: `docs/ESQUEMA_V2.md`. Testes: `test_migration_v2.py` (11 casos). Suíte: **629 testes e 95 subtestes aprovados**.
 - **Não aplicado a nenhum banco existente.** Decisão pendente de revisão: criar bancos novos já em v2.
+
+### Entrega 5 — P1-4 (rótulo de janela e convenção)
+- `spectrum_lab.amplitude_label(kind, unit)` e `SCALLOPING_NOTE`. O cálculo **não mudou** e as métricas gravadas continuam as mesmas (revalidação do relatório intacta).
+- Painel HTML e relatório técnico passam a trazer a nota de scalloping. A área de análise mostra janela, convenção (pico, máximo do bin) e unidade no cabeçalho, e indica que RMS, pico a pico e dominante são valores gravados (FFT retangular).
+- Números da nota medidos com seno sintético de 2,0 a meio bin (N=1024): retangular 1,276 (−36 %), hann 1,698 (−15 %), hamming 1,636, flattop 1,998 (−0,1 %). O texto inicial dizia "menos de 0,1 %" para flattop; corrigido antes do commit.
+- Testes: `test_amplitude_labels.py` (3 casos). Suíte: **632 testes e 95 subtestes aprovados**.
+- **Pendente:** vetores sintéticos de DC e Nyquist; decidir qual janela exibir por padrão no painel (hoje retangular, rotulada).

@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from diagnostics import VERSION
 from history import utc_timestamp
 from mhm import analyze
+from spectrum_lab import SCALLOPING_NOTE
 
 MAX_ROWS = 1000
 MAX_WAVE_BYTES = 32 * 1024 * 1024
@@ -74,7 +75,7 @@ def build_report(db, *, asset, point, unit, synthetic, warning=None, danger=None
     return dict(format=1,version=VERSION,generated_at=datetime.now(timezone.utc).isoformat(),
                 asset=asset,point=point,unit=unit,origin='synthetic' if synthetic else 'declared-real',
                 limits=None if warning is None else dict(warning=warning,danger=danger,metric='rms_total',unit=unit,source='operator'),
-                method='FFT retangular, amplitude de pico; RMS total inclui DC',notice=NOTICE,rows=rows)
+                method='FFT retangular, amplitude de pico; RMS total inclui DC. '+SCALLOPING_NOTE,notice=NOTICE,rows=rows)
 
 
 def render_html(report):
