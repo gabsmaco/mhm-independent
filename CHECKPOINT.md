@@ -153,3 +153,8 @@
 - Tabelas aditivas `calibration_records` (endereçada pelo SHA-256 do registro) e `measurement_calibration` (uma calibração declarada por medição, FK para `measurements`). Gravação idempotente; leitura reconfere o fingerprint e **recusa registro adulterado**; religar uma medição a outra calibração é recusado (decisão explícita futura).
 - Verificado: auditoria existente continua sem divergência e o backup carrega as tabelas. **Limite:** registra o que o operador declarou, não é validação física (`CAL_LABEL`); ainda **não** há UI/CLI que aplique a calibração na importação nem migração v2 consciente dessas tabelas (a cópia por backup as preserva).
 - Testes: `test_calibration_store.py` (6).
+
+### Entrega 16 — relatório por rota (`route_report.py`)
+- Um resumo por ponto da rota salva (última medição candidata, RMS, estado de limite manual, candidatas/incompatíveis), reaproveitando `route_review` e `technical_report` (integridade SHA-256 conferida por ponto). **Ponto sem medição candidata aparece como `SEM_CANDIDATA`, nunca como OK**; origem sintética/declarada não se mistura. HTML escapado e JSON; saída nova (`x`); CLI `python route_report.py --db … --route N --origin … --format …`.
+- Limite: candidatas históricas não provam execução da rota, calibração ou coleta física (consta no relatório). Sem integração na GUI ainda.
+- Testes: `test_route_report.py` (5). 
