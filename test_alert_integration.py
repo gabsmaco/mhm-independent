@@ -122,3 +122,23 @@ class AuditAndCalc(Base):
         (r,) = self.recs('MHM-6001'); self.assertEqual((r['level'], r['component']), ('WARNING', 'mhm')); self.assertNotIn('1e+308', self.raw())
 
 if __name__ == '__main__': unittest.main()
+
+
+class LegacyMigrationLogging(unittest.TestCase):
+    def setUp(self):
+        import alert_log as al, tempfile as tf
+        self.al = al; t = tf.TemporaryDirectory(); self.addCleanup(t.cleanup); self.d = Path(t.name); self.log = self.d / 'a.log'; al.configure(self.log); self.addCleanup(al.reset)
+    def codes(self): return [json.loads(l)['code'] for l in self.log.read_text().splitlines()] if self.log.exists() else []
+
+    def test_waveform_migration_logs_ok_and_refusal_but_not_the_staging_copy(self):
+        import mhm, migration
+        w = self.d / 'w.csv'; w.write_text('value\n0\n1\n0\n-1\n'); db = self.d / 'a.sqlite'
+        mhm.ingest(db, w, 'A', 'H', 4, 'mm/s', '2026-11-25T12:00:00-03:00', True); before = self.codes().count('MHM-4001')
+        migration.migrate(db, self.d / 'b.sqlite'); self.assertIn('MHM-5001', self.codes()); self.assertEqual(self.codes().count('MHM-4001'), before)
+        with self.assertRaises(FileExistsError): migration.migrate(db, self.d / 'b.sqlite')
+        self.assertEqual(self.codes()[-1], 'MHM-5004')
+
+    def test_failed_migration_is_not_reported_as_ok(self):
+        import migration
+        with self.assertRaises(FileNotFoundError): migration.migrate(self.d / 'nope.sqlite', self.d / 'c.sqlite')
+        self.assertEqual(self.codes(), ['MHM-5003'])

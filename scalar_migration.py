@@ -3,13 +3,15 @@ import argparse
 import os
 import sqlite3
 import tempfile
+import time
 from contextlib import closing
 from pathlib import Path
+import alert_log
 from backup import snapshot
 from scalar_audit import COLUMNS, verify_scalars
 
 
-def migrate_scalars(source, destination):
+def _migrate_scalars(source, destination):
     destination = Path(destination).absolute()
     if destination.exists():
         raise FileExistsError(destination)
@@ -33,6 +35,21 @@ def migrate_scalars(source, destination):
             raise ValueError('Auditoria escalar inconsistente')
         os.link(staged, destination)
     return destination
+
+
+def migrate_scalars(source, destination):
+    """Same as _migrate_scalars, plus one ALERT.LOG outcome event (written only after the real result; logging never changes it)."""
+    started = time.perf_counter()
+    try: out = _migrate_scalars(source, destination)
+    except Exception as exc:
+        try:
+            if isinstance(exc, (FileExistsError, ValueError)): alert_log.event('MHM-5004', 'migracao recusada: ' + alert_log.sanitize_exception(exc), component='scalar_migration', exc=type(exc).__name__)
+            else: alert_log.event('MHM-5003', 'migracao falhou: ' + alert_log.sanitize_exception(exc), component='scalar_migration', exc=type(exc).__name__)
+        except Exception: pass
+        raise
+    try: alert_log.event('MHM-5001', 'migracao concluida (revisao 1)', component='scalar_migration', duration_ms=round((time.perf_counter() - started) * 1000))
+    except Exception: pass
+    return out
 
 
 if __name__ == '__main__':
