@@ -1,0 +1,9 @@
+Baseline Claude 07/12/2026 — Python 3.12.3, NumPy 2.5.5, Tk 8.6, Ubuntu 24.04, xvfb-run
+== pytest (execução 1)
+604 passed, 95 subtests passed in 12.19s
+== pytest (execução 2, -W default)
+604 passed, 95 subtests passed in 11.27s
+== unittest discover
+Ran 604 tests in 10.768s
+
+OK
