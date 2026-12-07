@@ -142,3 +142,8 @@
 - Docs: `docs/ALERT_LOG_RUNBOOK.md` (tabela de códigos gerada do código, `tail -F`, fluxo DBA, privacidade, limites). `.gitignore` bloqueia logs e estado.
 - Testes: `test_alert_log.py`, `test_alert_integration.py`, `test_vm_alert.py`. Suíte: **761 testes e 185 subtestes aprovados** (sintético/estático; nenhuma evidência física).
 - **Não verificado:** Windows (`msvcrt`, `ctypes`, permissões). Próximo: logs nos módulos pendentes, depois CSI demo sintética identificada. Risco: logs não são autoridade de dados.
+
+### Entrega 14 — roteiro executável da demonstração (`demo_natal.py`)
+- Um comando, pasta nova: banco sintético (120 medições) → auditoria SHA-256 → relatório da tendência do ponto com degradação (HTML+JSON) → painel → backup verificado → restauração em destino novo com `integrity_check`. Imprime o status CSI real: **sem integração, sem evidência física**. Recusa pasta não vazia.
+- Executado de verdade (7 passos ok). Cobre o fluxo do gate de 25/12 **com dados sintéticos explicitamente identificados**; "importar amostra CSI" continua bloqueado por falta de amostra autorizada.
+- Testes: `test_demo_natal.py` (2).
