@@ -134,6 +134,7 @@ Pendência do `CLAUDE.md`: localizar no PC do Gabriel os ZIPs **C80 reconciliado
   - Os controles estão adequados ao protótipo: validação de Host, CSRF, CSP, `no-store`, limite de corpo e token guardado só como SHA-256.
 - **Painel temporário:** `app.py` grava o painel em `%TEMP%` e o arquivo permanece no disco com dados possivelmente industriais (documentado).
 - **Tratamento de erros:** `app.py` captura `Exception` genérica em 16 pontos e mostra `str(e)` ao usuário, o que dá mensagens técnicas e esconde a causa nos logs. Não há log estruturado.
+- **Diagnóstico:** `diagnostics.TABLES` procura `routes` e `route_points`, mas a tabela real é `neutral_routes`, então as rotas nunca aparecem em `recognized_tables`. Achado durante a documentação.
 - **Índices:** a consulta por equipamento usa o índice automático do `UNIQUE` (`SEARCH … COVERING INDEX`). Consultas sem `asset` fazem varredura completa. Ainda não há EXPLAIN com volume representativo.
 
 ### Verificado sem problema (E/S)

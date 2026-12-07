@@ -31,4 +31,14 @@
   2. Localizar os ZIPs C80 reconciliado e C81 P12.
   3. Conseguir uma amostra CSI autorizada ou confirmar a demonstração sintética.
   4. Conseguir uma máquina ou VM Windows 10/11 para o build.
+- **Documentação (sessão 1b, 07/12, cerca de 13:30):** criada a pasta `docs/`:
+  - `COMECE_AQUI.md`: guia de entrada.
+  - `ARQUITETURA.md`.
+  - `BANCO_DE_DADOS.md`: dicionário de dados e consultas de DBA.
+  - `SUPORTE_RUNBOOK.md`: atendimento, procedimentos e tabela de erros.
+  - `FORMATOS_DE_ARQUIVO.md`.
+  - `CONTRIBUINDO.md`.
+  - `PLANO_NATAL.md`.
+
+  Todos os comandos e consultas SQL dos documentos foram executados numa cópia temporária com dados sintéticos, e as mensagens de erro citadas foram reproduzidas. Novo achado P3 (rotas fora do diagnóstico) acrescentado à auditoria.
 - **Risco:** sem amostra autorizada até 14/12 e sem Windows até 15/12, a demonstração de 25/12 será sintética e rodará em Linux ou em Windows não homologado.
