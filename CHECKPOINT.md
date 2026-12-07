@@ -98,3 +98,9 @@
 
 ### Entrega 7 — matriz de paridade funcional inicial
 - `docs/MATRIZ_PARIDADE.md`: 17 linhas (referência, implementação atual, lacuna, evidência, teste de aceitação, prioridade). **Nenhuma linha foi observada no MHM 5.50**: a referência é hipótese genérica até haver fonte autorizada. Linhas 16 e 17 marcadas como bloqueadas por procedência e fora de escopo. Nenhum material de terceiros foi aberto ou usado.
+
+### Entrega 8 — `calibration.py` (matriz de paridade, linha 2)
+- Registro de calibração imutável e auditável: sensibilidade, unidade do sensor (`V`, `mV`, `counts` com `volts_per_count` explícito), offset, ganho, unidade de engenharia (validada contra `unit_conversion_lab.UNITS`) e origem (`declarada`, `folha_de_dados`, `certificado_de_calibracao`). Fórmula pública e linear: `eng = (bruto − offset) / ganho / sensibilidade`. Impressão digital SHA-256 do registro canônico (referência de auditoria, não assinatura).
+- Todo resultado carrega `validated_physically=False` e o rótulo "NAO VALIDADO FISICAMENTE". Nenhum modelo de sensor ou instrumento é presumido.
+- **Ainda não persistido no banco** (exigiria mudança de esquema): fica para depois da revisão do esquema v2.
+- Testes: `test_calibration.py` (9 casos, 14 subtestes). Suíte: **646 testes**.
