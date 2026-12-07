@@ -3,13 +3,14 @@ import argparse, csv, hashlib, io, json, math, sqlite3
 from contextlib import closing
 from pathlib import Path
 from history import utc_timestamp
+from safe_read import read_limited
 from scalar_audit import fingerprint
 
 FIELDS=['asset','point','timestamp','unit','metric','value','synthetic']
 METRICS={'rms','peak','peak_to_peak','overall_unspecified'}
 
 def ingest_scalars(db, source, *, source_name=None):
-    raw=Path(source).read_bytes(); digest=hashlib.sha256(raw).hexdigest()
+    raw=read_limited(source); digest=hashlib.sha256(raw).hexdigest()
     reader=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
     if reader.fieldnames!=FIELDS: raise ValueError('Cabecalho neutro invalido')
     rows=[]

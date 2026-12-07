@@ -79,7 +79,7 @@ exports/<arquivos exportados, bytes originais>
 ## 7. Saídas geradas
 | Saída | Ferramenta | Observação |
 |---|---|---|
-| Espectro CSV (`frequency_hz,peak_amplitude`) | `mhm.py --spectrum` | **Sobrescreve** (P2-3). Use um nome novo |
+| Espectro CSV (`frequency_hz,peak_amplitude`) | `mhm.py --spectrum` | Não sobrescreve: recusa nome existente antes de gravar no banco (P2-3 corrigido) |
 | Histórico CSV | `history.py --output` | Não sobrescreve |
 | Painel HTML | `dashboard.py` / botão **Abrir painel** | O painel da interface vai para a pasta temporária e **permanece lá** |
 | Relatório HTML/JSON | `technical_report.py` / tela de Relatórios | Não sobrescreve |

@@ -48,7 +48,7 @@ O Windows ainda não foi validado em máquina real (ver `docs/PLANO_NATAL.md`).
 | Portal de suporte (só local) | `python -m portal.web --db tickets.sqlite`, depois abrir http://127.0.0.1:8765/ |
 
 Regra geral: **nenhuma ferramenta sobrescreve arquivos.** Se o destino existe, ela recusa. Escolha sempre um nome novo.
-A única exceção conhecida é `mhm.py --spectrum`, que sobrescreve (achado P2-3 da auditoria).
+`mhm.py --spectrum` também não sobrescreve (P2-3 corrigido): informe um nome novo.
 
 ## 4. Rodar os testes
 

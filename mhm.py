@@ -1,9 +1,10 @@
 """Independent waveform interchange prototype. No proprietary format support."""
 from contextlib import closing
-import argparse, csv, hashlib, io, json, math, sqlite3
+import argparse, csv, hashlib, io, json, math, sqlite3, sys
 from pathlib import Path
 import numpy as np
 from history import utc_timestamp
+from safe_read import MAX_INPUT_BYTES, read_limited
 
 def analyze(x, fs):
     x=np.asarray(x,dtype=float)
@@ -24,7 +25,7 @@ def analyze(x, fs):
 def ingest(db, path, asset, point, fs, unit, timestamp, synthetic=False, source_name=None):
     if not asset.strip() or not point.strip() or not unit.strip(): raise ValueError('Metadados obrigatorios')
     utc_timestamp(timestamp)
-    raw=Path(path).read_bytes(); rows=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
+    raw=read_limited(path); rows=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
     if rows.fieldnames!=['value']: raise ValueError('CSV neutro exige coluna value')
     values=[]
     for line,r in enumerate(rows,2):
@@ -48,8 +49,13 @@ def ingest(db, path, asset, point, fs, unit, timestamp, synthetic=False, source_
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('csv'); p.add_argument('--db',default='mhm.sqlite'); p.add_argument('--asset',required=True); p.add_argument('--point',required=True); p.add_argument('--fs',type=float,required=True); p.add_argument('--unit',required=True); p.add_argument('--timestamp',required=True); p.add_argument('--synthetic',action='store_true'); p.add_argument('--spectrum',default='spectrum.csv'); a=p.parse_args()
-    i,m,f,s=ingest(a.db,a.csv,a.asset,a.point,a.fs,a.unit,a.timestamp,a.synthetic)
-    with open(a.spectrum,'w',newline='') as out:
+    # Never overwrite: refuse before touching the database, and create the file exclusively.
+    if Path(a.spectrum).exists(): sys.exit(f'Erro: {a.spectrum} ja existe; informe --spectrum com um nome novo')
+    try: i,m,f,s=ingest(a.db,a.csv,a.asset,a.point,a.fs,a.unit,a.timestamp,a.synthetic)
+    except (ValueError,OSError) as exc: sys.exit(f'Erro: {exc}')
+    try: out=open(a.spectrum,'x',newline='')
+    except FileExistsError: sys.exit(f'Erro: {a.spectrum} foi criado durante a importacao; o banco ja recebeu a medicao {i}')
+    with out:
         w=csv.writer(out); w.writerow(['frequency_hz','peak_amplitude']); w.writerows(zip(f,s))
     print(json.dumps({'id':i,'synthetic':a.synthetic,'unit':a.unit,**m},indent=2))
 if __name__=='__main__': main()

@@ -62,3 +62,10 @@
 - **Depois:** 610 testes e 95 subtestes aprovados.
 - **Evidência:** sintética. Nenhuma evidência física.
 - **Próximo:** P2-3 e P2-4, depois P2-1, depois proposta de esquema v2 para revisão.
+
+### Entrega 2 — P2-3 e P2-4 (commit `P2-3/P2-4`)
+- **P2-3:** a CLI `mhm.py` não sobrescreve mais o espectro. Recusa nome existente **antes** de gravar no banco, cria o arquivo em modo exclusivo (`'x'`) e termina com mensagem limpa, sem traceback.
+- **P2-4:** novo módulo `safe_read.py` (`read_limited`, 16 MiB, o mesmo limite do pacote). `mhm.ingest` e `scalar_history.ingest_scalars` verificam o tamanho antes de ler e durante a leitura. Como o lote e a GUI usam essas funções, herdam o limite.
+- **Testes novos:** `test_cli_limits.py` (5 casos). 4 falhavam antes. Depois: **615 testes e 95 subtestes aprovados**.
+- **Docs:** README e `docs/` atualizados. `BASELINE_SHA256.json` não foi alterado (registra a base recuperada).
+- **Limite conhecido:** o 16 MiB cobre o arquivo, não a contagem de linhas. Nenhum limite de memória derivado foi medido.
