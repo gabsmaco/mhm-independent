@@ -22,6 +22,13 @@ def analyze(x, fs):
         raise ValueError('Resultado numerico invalido')
     return metrics,f,a
 
+def connect(db):
+    """Write connection with foreign-key enforcement (SQLite leaves it off by default)."""
+    c=sqlite3.connect(db)
+    try: c.execute('PRAGMA foreign_keys=ON')
+    except BaseException: c.close(); raise
+    return c
+
 def ingest(db, path, asset, point, fs, unit, timestamp, synthetic=False, source_name=None):
     if not asset.strip() or not point.strip() or not unit.strip(): raise ValueError('Metadados obrigatorios')
     utc_timestamp(timestamp)
@@ -34,7 +41,7 @@ def ingest(db, path, asset, point, fs, unit, timestamp, synthetic=False, source_
         values.append(float(r['value']))
     x=np.array(values); metrics,f,a=analyze(x,fs)
     digest=hashlib.sha256(raw).hexdigest()
-    with closing(sqlite3.connect(db)) as c, c:
+    with closing(connect(db)) as c, c:
         c.execute('CREATE TABLE IF NOT EXISTS measurements(id INTEGER PRIMARY KEY, asset TEXT, point TEXT, timestamp TEXT, fs REAL, unit TEXT, synthetic INTEGER, sha256 TEXT, waveform BLOB, metrics TEXT, UNIQUE(asset,point,timestamp,fs,unit,synthetic,sha256))')
         c.execute('INSERT OR IGNORE INTO measurements(asset,point,timestamp,fs,unit,synthetic,sha256,waveform,metrics) VALUES(?,?,?,?,?,?,?,?,?)',(asset,point,timestamp,fs,unit,int(synthetic),digest,raw,json.dumps(metrics,allow_nan=False)))
         id=c.execute('SELECT id FROM measurements WHERE asset=? AND point=? AND timestamp=? AND fs=? AND unit=? AND synthetic=? AND sha256=?',(asset,point,timestamp,fs,unit,int(synthetic),digest)).fetchone()[0]

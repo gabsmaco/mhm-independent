@@ -69,3 +69,9 @@
 - **Testes novos:** `test_cli_limits.py` (5 casos). 4 falhavam antes. Depois: **615 testes e 95 subtestes aprovados**.
 - **Docs:** README e `docs/` atualizados. `BASELINE_SHA256.json` não foi alterado (registra a base recuperada).
 - **Limite conhecido:** o 16 MiB cobre o arquivo, não a contagem de linhas. Nenhum limite de memória derivado foi medido.
+
+### Entrega 3 — P2-1 (chaves estrangeiras)
+- `mhm.connect()` abre a conexão de escrita com `PRAGMA foreign_keys=ON`; `mhm.ingest` passa a usá-la. É o único escritor com FK declarada (`import_audit` → `measurements`). `scalar_history` e `route_store` não declaram FK, então não mudam.
+- Linhas órfãs já existentes **não são apagadas nem bloqueiam** novas importações; continuam visíveis em `PRAGMA foreign_key_check` e no diagnóstico. Limpeza fica para decisão explícita do titular.
+- Testes novos: `test_foreign_keys.py` (3 casos; 2 falhavam antes). Suíte: **618 testes e 95 subtestes aprovados**.
+- Próximo: proposta de esquema v2 (P1-1/P1-2) como documento para revisão, sem aplicar a bancos existentes; depois matriz de paridade funcional.
