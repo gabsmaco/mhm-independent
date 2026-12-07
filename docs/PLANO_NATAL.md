@@ -64,6 +64,8 @@ Fora do escopo do Natal: leitura nativa do CSI, PeakVue, balanceamento, portal n
 | Pergunta sobre o CSI | Resposta preparada: status real, o que falta (amostra autorizada) e plano de prova física com datas |
 
 ## 6. Roteiro da demonstração (rascunho, até 15 minutos)
+Versão detalhada, perguntas preparadas e checklist do dia: pasta **`apresentacao/`** (separada do programa).
+
 1. **(1 min)** O que é: sistema próprio, offline, sem custo de licença, em protótipo.
 2. **(3 min)** Importar: arquivo, metadados, origem sintética e auditoria.
 3. **(4 min)** Analisar: espectro, janela, cursores, marcadores de rolamento e tendência com alarmes.

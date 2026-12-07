@@ -41,4 +41,11 @@
   - `PLANO_NATAL.md`.
 
   Todos os comandos e consultas SQL dos documentos foram executados numa cópia temporária com dados sintéticos, e as mensagens de erro citadas foram reproduzidas. Novo achado P3 (rotas fora do diagnóstico) acrescentado à auditoria.
+- **Apresentação (sessão 1c):** criada a pasta `apresentacao/`, separada do programa, com `README`, `ROTEIRO`, `PERGUNTAS_E_RESPOSTAS` e `CHECKLIST_DO_DIA`.
+- **Material recebido e NÃO incorporado:** em 07/12 o Gabriel enviou 7 ZIPs (4 conteúdos distintos):
+  - binários `RBMsuite/sys/*.dll`;
+  - código descompilado (`_native.c`);
+  - IL completo e excertos de IL de cálculo (`CalcLib`).
+  
+  Os metadados indicam *CompanyName = Emerson Process Management, Copyright (C) 2005-2012*. Nada disso foi copiado para o repositório nem usado como base de código. Ver `CONTRIBUINDO.md` §7 e a decisão pendente registrada na issue #1.
 - **Risco:** sem amostra autorizada até 14/12 e sem Windows até 15/12, a demonstração de 25/12 será sintética e rodará em Linux ou em Windows não homologado.
