@@ -89,3 +89,9 @@
 - Números da nota medidos com seno sintético de 2,0 a meio bin (N=1024): retangular 1,276 (−36 %), hann 1,698 (−15 %), hamming 1,636, flattop 1,998 (−0,1 %). O texto inicial dizia "menos de 0,1 %" para flattop; corrigido antes do commit.
 - Testes: `test_amplitude_labels.py` (3 casos). Suíte: **632 testes e 95 subtestes aprovados**.
 - **Pendente:** vetores sintéticos de DC e Nyquist; decidir qual janela exibir por padrão no painel (hoje retangular, rotulada).
+
+### Entrega 6 — vetores de DC e Nyquist (`test_spectrum_edges.py`, 5 testes)
+- DC mantido: bin 0 exato (3,0) em todas as janelas. DC removido: espectro nulo; tom sobre DC mantém a amplitude (2,0 ± 0,002) e esvazia o bin 0. Parseval: a potência total confere em todas as janelas para tom na grade.
+- Nyquist, janela retangular: exato (1,5 no último bin).
+- **Novo achado P3 (limitação, não erro de FFT):** com hann e flattop, um tom **exatamente** no Nyquist lê certo no último bin, mas o bin vizinho (N/2−1) recebe o peso unilateral ×2 e lê **mais alto** (hann 1,535; flattop 2,905 para um tom de 1,5), então o dominante sai um bin abaixo. Hamming não é afetado (1,305). Só atinge tons a ~1 bin do Nyquist, região normalmente atenuada pelo anti-aliasing. Cálculo **não alterado**; o teste documenta o comportamento.
+- Correção de rota: minha primeira leitura da sonda dizia que o último bin zerava; estava errada (eu li `a[0]` no lugar de `a[-1]`). Os testes foram escritos de novo sobre os valores medidos.
