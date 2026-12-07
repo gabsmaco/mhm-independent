@@ -49,3 +49,16 @@
   
   Os metadados indicam *CompanyName = Emerson Process Management, Copyright (C) 2005-2012*. Nada disso foi copiado para o repositório nem usado como base de código. Ver `CONTRIBUINDO.md` §7 e a decisão pendente registrada na issue #1.
 - **Risco:** sem amostra autorizada até 14/12 e sem Windows até 15/12, a demonstração de 25/12 será sintética e rodará em Linux ou em Windows não homologado.
+
+## Sessão 2 — 07/12/2026 (Claude Code local, VM Linux) — implementação
+
+- **Sincronização:** `origin/claude/prototipo-natal` = `46cef91`, sem alterações concorrentes. O Claude online encerrou sem alterar nada.
+- **Baseline na VM antes de qualquer mudança:** 604 testes e 95 subtestes aprovados (Python 3.12.3, NumPy 2.5.5, pytest/Xvfb).
+- **P1-3 corrigido (`backup.py`):** `snapshot()` aceita qualquer banco com ao menos uma tabela MHM (`measurements`, `scalar_history`, `neutral_routes`). Antes exigia `measurements`.
+  - `required_table` continua aceito (texto ou lista) e, se informado, é imposto.
+  - SQLite arbitrário ou vazio continua recusado, sem deixar arquivo nem temporário.
+  - Sem mudança de esquema nem de dados.
+- **Testes novos:** `test_backup_scalar.py` (6 casos: só escalar, misto, restore em destino novo, SQLite arbitrário, SQLite vazio, tabela explícita). Antes da correção, 2 falhavam (só escalar e restore).
+- **Depois:** 610 testes e 95 subtestes aprovados.
+- **Evidência:** sintética. Nenhuma evidência física.
+- **Próximo:** P2-3 e P2-4, depois P2-1, depois proposta de esquema v2 para revisão.
