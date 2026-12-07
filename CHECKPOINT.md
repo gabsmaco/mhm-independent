@@ -148,3 +148,8 @@
 - Executado de verdade (7 passos ok). Cobre o fluxo do gate de 25/12 **com dados sintéticos explicitamente identificados**; "importar amostra CSI" continua bloqueado por falta de amostra autorizada.
 - Testes: `test_demo_natal.py` (2).
 - Atualização: log também em recusa de pacotes (`MHM-2002`), integridade no diagnóstico (`MHM-3001`) e na web UI (400/403 `MHM-2002`, 503 `MHM-2004` novo, 500 `MHM-9001`; só o caminho, nunca a query). Suíte: **768 testes**, 185 subtestes.
+
+### Entrega 15 — persistência da calibração (`calibration_store.py`)
+- Tabelas aditivas `calibration_records` (endereçada pelo SHA-256 do registro) e `measurement_calibration` (uma calibração declarada por medição, FK para `measurements`). Gravação idempotente; leitura reconfere o fingerprint e **recusa registro adulterado**; religar uma medição a outra calibração é recusado (decisão explícita futura).
+- Verificado: auditoria existente continua sem divergência e o backup carrega as tabelas. **Limite:** registra o que o operador declarou, não é validação física (`CAL_LABEL`); ainda **não** há UI/CLI que aplique a calibração na importação nem migração v2 consciente dessas tabelas (a cópia por backup as preserva).
+- Testes: `test_calibration_store.py` (6).
