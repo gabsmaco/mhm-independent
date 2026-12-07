@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BLOCK = "import sys\nfor m in ('tkinter','tkinter.ttk','tkinter.filedialog','tkinter.messagebox','tkinter.simpledialog'): sys.modules[m]=None\n"
 CORE = ['mhm','history','scalar_history','scalar_audit','audit','backup','migration','scalar_migration','migration_v2','batch_import','routes','route_store',
-        'route_review','technical_report','dashboard','diagnostics','bundle_import','calibration','demo_data','spectrum_lab','unit_conversion_lab','safe_read','app_core','webui.api','webui.server']
+        'route_review','technical_report','dashboard','diagnostics','bundle_import','calibration','demo_data','alert_log','spectrum_lab','unit_conversion_lab','safe_read','app_core','webui.api','webui.server']
 
 def run(code):
     return subprocess.run([sys.executable, '-c', BLOCK + textwrap.dedent(code)], capture_output=True, text=True, cwd=ROOT, timeout=120)

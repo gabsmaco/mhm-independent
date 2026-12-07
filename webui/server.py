@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 from . import api
+import alert_log
 
 STATIC = Path(__file__).resolve().parent / 'static'
 FILES = {'/': ('index.html', 'text/html; charset=utf-8'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'), '/app.css': ('app.css', 'text/css; charset=utf-8')}
@@ -67,6 +68,7 @@ def main():
     p = argparse.ArgumentParser(description='Interface web local (somente leitura)'); p.add_argument('--db', required=True); p.add_argument('--port', type=int, default=8770)
     p.add_argument('--open', action='store_true', help='abre o navegador'); a = p.parse_args()
     if not Path(a.db).is_file(): sys.exit('Erro: banco nao encontrado')
+    alert_log.install_excepthooks('webui'); alert_log.start_session('webui')
     srv = make_server(a.db, a.port); url = f'http://127.0.0.1:{srv.server_port}/'; print(url + '  (Ctrl+C para encerrar; somente leitura, so este computador)')
     if a.open: threading.Timer(0.5, webbrowser.open, (url,)).start()
     try: srv.serve_forever()

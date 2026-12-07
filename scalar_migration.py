@@ -15,7 +15,7 @@ def migrate_scalars(source, destination):
         raise FileExistsError(destination)
     with tempfile.TemporaryDirectory(prefix='.mhm-scalar-', dir=destination.parent) as folder:
         staged = Path(folder) / 'staged.sqlite'
-        snapshot(source, staged, required_table='scalar_history')
+        snapshot(source, staged, required_table='scalar_history', purpose='staging')
         with closing(sqlite3.connect(staged)) as conn, conn:
             conn.execute('BEGIN IMMEDIATE')
             if conn.execute('PRAGMA user_version').fetchone()[0] not in (0, 1):

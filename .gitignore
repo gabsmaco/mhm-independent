@@ -28,3 +28,10 @@ build/
 dist/
 customer-data/
 private-captures/
+
+# ALERT.LOG: operational logs and local state are never versioned (docs/ALERT_LOG_RUNBOOK.md)
+alert.log*
+vm-alert.log*
+vm-alert.state.json
+sessions/
+logs/

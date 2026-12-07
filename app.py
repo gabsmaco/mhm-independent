@@ -21,12 +21,15 @@ from route_review import review
 from bundle_import import inventory, import_scalar, import_waveform
 
 
+import alert_log
 from app_core import (import_measurement, export_panel, import_batch, export_audit,  # noqa: F401  (pure core; re-exported for the GUI and callers)
                       export_route_review, save_review_result, review_rows)
 
 
 def main(smoke=False, root=None, initial_db=None, initial_synthetic=True, run_loop=True):
     root=root if root is not None else tk.Tk(); root.title('MHM independente — importador local'); root.geometry('800x580')
+    alert_log.install_excepthooks('gui'); alert_log.start_session('gui')
+    alert_log.hook_tk_callbacks(root,'gui')                          # Tk swallows callback exceptions into stderr: record them too
     frame=ttk.Frame(root,padding=20); frame.pack(fill='both',expand=True); frame.columnconfigure(1,weight=1)
     ttk.Label(frame,text='Importação de medições CSV',font=('TkDefaultFont',16,'bold')).grid(row=0,column=0,columnspan=3,sticky='w',pady=8)
     defaults={'Banco SQLite':str(initial_db if initial_db is not None else Path.home()/'mhm.sqlite'),'Arquivo CSV':'','Equipamento':'','Ponto':'','Taxa (Hz)':'','Unidade':'','Data ISO com fuso':''}

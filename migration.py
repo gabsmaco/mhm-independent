@@ -14,7 +14,7 @@ def migrate(source, destination):
         raise FileExistsError(destination)
     with tempfile.TemporaryDirectory(prefix='.mhm-migrate-', dir=destination.parent) as folder:
         staged = Path(folder) / 'staged.sqlite'
-        snapshot(source, staged)
+        snapshot(source, staged, purpose='staging')
         with closing(sqlite3.connect(staged)) as conn, conn:
             conn.execute('BEGIN IMMEDIATE')
             version = conn.execute('PRAGMA user_version').fetchone()[0]

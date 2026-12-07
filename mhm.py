@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from history import utc_timestamp
 from safe_read import MAX_INPUT_BYTES, read_limited
+import alert_log
 
 def analyze(x, fs):
     x=np.asarray(x,dtype=float)
@@ -17,8 +18,10 @@ def analyze(x, fs):
             f=np.fft.rfftfreq(n,1/fs); k=int(np.argmax(a[1:])+1)
             metrics={'rms':float(np.sqrt(np.mean(x*x))), 'rms_ac':float(np.sqrt(np.mean(y*y))), 'peak_to_peak':float(np.ptp(x)), 'dominant_hz':float(f[k]) if np.any(y) else None,'dominant_peak':float(a[k]),'resolution_hz':fs/n}
     except (FloatingPointError, OverflowError, ZeroDivisionError) as exc:
+        alert_log.event('MHM-6001', 'resultado numerico fora da faixa suportada', component='mhm', exc=type(exc).__name__)
         raise ValueError('Sinal ou taxa fora da faixa numerica suportada') from exc
     if not np.isfinite(f).all() or not np.isfinite(a).all() or any(v is not None and not math.isfinite(v) for v in metrics.values()) or metrics['resolution_hz']<=0:
+        alert_log.event('MHM-6001', 'resultado numerico invalido', component='mhm')
         raise ValueError('Resultado numerico invalido')
     return metrics,f,a
 
@@ -30,6 +33,15 @@ def connect(db):
     return c
 
 def ingest(db, path, asset, point, fs, unit, timestamp, synthetic=False, source_name=None):
+    """Import one waveform. The outcome is logged to ALERT.LOG afterwards, without asset/point names or values."""
+    try: result=_ingest(db, path, asset, point, fs, unit, timestamp, synthetic, source_name)
+    except Exception as exc:
+        alert_log.event('MHM-2002', 'importacao rejeitada: '+alert_log.sanitize_exception(exc), component='import', level=None if isinstance(exc,ValueError) else 'ERROR', exc=type(exc).__name__)
+        raise
+    alert_log.event('MHM-2001', 'medicao importada', component='import', measurement_id=result[0], unit=unit.strip(), synthetic=bool(synthetic))
+    return result
+
+def _ingest(db, path, asset, point, fs, unit, timestamp, synthetic, source_name):
     if not asset.strip() or not point.strip() or not unit.strip(): raise ValueError('Metadados obrigatorios')
     utc_timestamp(timestamp)
     raw=read_limited(path); rows=csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))
@@ -59,6 +71,7 @@ def ingest(db, path, asset, point, fs, unit, timestamp, synthetic=False, source_
     return id,metrics,f,a
 
 def main():
+    alert_log.install_excepthooks('cli'); alert_log.start_session('cli')
     p=argparse.ArgumentParser(); p.add_argument('csv'); p.add_argument('--db',default='mhm.sqlite'); p.add_argument('--asset',required=True); p.add_argument('--point',required=True); p.add_argument('--fs',type=float,required=True); p.add_argument('--unit',required=True); p.add_argument('--timestamp',required=True); p.add_argument('--synthetic',action='store_true'); p.add_argument('--spectrum',default='spectrum.csv'); a=p.parse_args()
     # Never overwrite: refuse before touching the database, and create the file exclusively.
     if Path(a.spectrum).exists(): sys.exit(f'Erro: {a.spectrum} ja existe; informe --spectrum com um nome novo')

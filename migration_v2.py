@@ -13,6 +13,7 @@ from pathlib import Path
 from backup import snapshot
 from history import utc_timestamp
 from scalar_audit import verify_scalars
+import alert_log, time
 
 VERSION = 2
 
@@ -54,12 +55,12 @@ def _digest(path):
             for row in c.execute('SELECT * FROM import_audit ORDER BY event_id'): h.update(repr(row).encode())
     return h.hexdigest()
 
-def migrate_v2(source, destination):
+def _migrate_v2(source, destination):
     destination = Path(destination).absolute()
     if destination.exists(): raise FileExistsError(destination)
     with tempfile.TemporaryDirectory(prefix='.mhm-migrate-v2-', dir=destination.parent) as folder:
         staged = Path(folder) / 'staged.sqlite'
-        snapshot(source, staged)                       # any MHM table required; consistent copy
+        snapshot(source, staged, purpose='staging')    # any MHM table required; consistent copy
         with closing(_ro(staged)) as c: version = c.execute('PRAGMA user_version').fetchone()[0]
         if version == VERSION: raise ValueError('Banco ja esta na versao 2')
         if version not in (0, 1): raise ValueError('Versao de esquema desconhecida')
@@ -82,6 +83,21 @@ def migrate_v2(source, destination):
         if _digest(staged) != before_payload: raise ValueError('Conteudo alterado pela migracao')
         if [r['status'] for r in verify_scalars(staged)] != before_scalar: raise ValueError('Auditoria escalar alterada pela migracao')
         os.link(staged, destination)
+    return rep
+
+def migrate_v2(source, destination):
+    """Outcome goes to ALERT.LOG after the fact (never before): ok / blocked by collisions / refused / failed."""
+    started = time.perf_counter()
+    try: rep = _migrate_v2(source, destination)
+    except CollisionError as exc:
+        alert_log.event('MHM-5002', 'migracao v2 bloqueada: colisoes ou timestamps invalidos; nada foi publicado', component='migration_v2', rows=exc.report['rows'],
+                        collisions=len(exc.report['collisions']), invalid=len(exc.report['invalid'])); raise
+    except (FileExistsError, ValueError) as exc:
+        alert_log.event('MHM-5004', 'migracao v2 recusada: ' + alert_log.sanitize_exception(exc), component='migration_v2', exc=type(exc).__name__); raise
+    except Exception as exc:
+        alert_log.event('MHM-5003', 'migracao v2 falhou: ' + alert_log.sanitize_exception(exc), component='migration_v2', exc=type(exc).__name__); raise
+    alert_log.event('MHM-5001', 'migracao v2 concluida; origem intacta', component='migration_v2', rows=rep['rows'], normalized=rep['normalized'], orphans=rep['orphans'],
+                    duration_ms=round((time.perf_counter() - started) * 1000))
     return rep
 
 def main():
