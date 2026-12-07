@@ -1,6 +1,7 @@
 """Verify capture packages without extracting or interpreting proprietary files."""
 import argparse, hashlib, json, re, stat, zipfile
 from pathlib import Path
+import alert_log
 from transfer_paths import validate_paths
 
 def unique(pairs):
@@ -13,7 +14,7 @@ def unique(pairs):
 def reject_constant(value):
     raise ValueError("Constante JSON inválida: " + value)
 
-def verify(path, max_bytes=2*1024**3, max_files=10000):
+def _verify(path, max_bytes=2*1024**3, max_files=10000):
     with zipfile.ZipFile(path) as z:
         infos=z.infolist(); names=[i.filename for i in infos]
         if len(infos)>max_files+1 or len(set(names))!=len(names): raise ValueError('Quantidade ou nomes duplicados')
@@ -47,6 +48,14 @@ def verify(path, max_bytes=2*1024**3, max_files=10000):
             results.append(dict(path=n,size_bytes=size,sha256=digest,kind=kind))
         if seen|{'manifest.json'}!=name_set: raise ValueError('Arquivos não declarados')
         return dict(schema=1,metadata=meta,files=results,note='Integridade interna verificada; origem declarada, formato CSI não confirmado')
+
+def verify(path, max_bytes=2*1024**3, max_files=10000):
+    """_verify + ALERT.LOG event on rejection (never the member names or hashes; logging never changes the outcome)."""
+    try: return _verify(path, max_bytes, max_files)
+    except (ValueError, OSError, zipfile.BadZipFile) as exc:
+        try: alert_log.event('MHM-2002', 'pacote recusado: ' + alert_log.sanitize_exception(exc), component='receive_bundle', exc=type(exc).__name__)
+        except Exception: pass
+        raise
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('bundle'); p.add_argument('output'); a=p.parse_args()

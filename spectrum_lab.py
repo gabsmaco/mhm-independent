@@ -12,6 +12,15 @@ def _signal(data, fs):
     return x
 
 
+WINDOW_NAMES = {'rectangular': 'retangular', 'hann': 'hann', 'hamming': 'hamming', 'flattop': 'flattop'}
+SCALLOPING_NOTE = ('Amplitude lida no bin mais alto, sem interpolacao: entre dois bins (scalloping) a janela retangular '
+                   'subestima ate cerca de 36 %, hann ate cerca de 15 %, flattop cerca de 0,1 % (medido com seno sintetico a meio bin, N=1024). O valor depende da janela.')
+
+def amplitude_label(kind, unit):
+    """Text that must accompany any displayed spectral amplitude: window, estimator, convention, unit."""
+    if kind not in WINDOW_NAMES: raise ValueError('unknown window')
+    return f'FFT janela {WINDOW_NAMES[kind]} | amplitude de pico (0-pico), maximo do bin | {unit}'
+
 def window(n, kind='hann'):
     if not isinstance(n, int) or n < 4:
         raise ValueError('at least four samples required')

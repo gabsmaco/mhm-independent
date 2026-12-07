@@ -1,7 +1,7 @@
 import unittest,tempfile
 from pathlib import Path
 from scalar_history import ingest_scalars,FIELDS
-from app import export_panel
+from app_core import export_panel
 from dashboard import render
 from mhm import ingest
 class ScalarDashboardTests(unittest.TestCase):

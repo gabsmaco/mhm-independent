@@ -1,0 +1,13 @@
+# Lock com hashes (P2-5). Gerado a partir dos metadados oficiais do PyPI para numpy 1.26.4.
+# Alvos: Windows 10/11 x64 e Linux x86_64, Python 3.10-3.12 (o instalador usa py -3.12).
+# Python >= 3.13 NAO tem wheel do numpy 1.26.4: a instalacao falha de forma explicita, de proposito.
+# Uso: python -m pip install --require-hashes -r requirements-lock.txt
+# Wheels cobertos, na ordem dos hashes abaixo:
+#   cp310 manylinux x86_64 | cp310 win_amd64 | cp311 manylinux x86_64 | cp311 win_amd64 | cp312 manylinux x86_64 | cp312 win_amd64
+numpy==1.26.4 \
+    --hash=sha256:ffa75af20b44f8dba823498024771d5ac50620e6915abac414251bd971b4529f \
+    --hash=sha256:b97fe8060236edf3662adfc2c633f56a08ae30560c56310562cb4f95500022d5 \
+    --hash=sha256:666dbfb6ec68962c033a450943ded891bed2d54e6755e35e5835d63f4f6931d5 \
+    --hash=sha256:cd25bcecc4974d09257ffcd1f098ee778f7834c3ad767fe5db785be9a4aa9cb2 \
+    --hash=sha256:675d61ffbfa78604709862923189bad94014bef562cc35cf61d3a07bba02a7ed \
+    --hash=sha256:08beddf13648eb95f8d867350f6a018a4be2e5ad54c8d8caed89ebca558b2818

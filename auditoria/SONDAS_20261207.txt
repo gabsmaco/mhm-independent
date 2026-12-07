@@ -1,0 +1,24 @@
+PA same instant ids: 1 2 3 rows: 3
+PB scalar migrate on mixed DB -> ValueError Banco misto: migracao separada requerida
+PB after waveform migration user_version= (1,) scalar index exists? False
+PC scalar-only backup -> ValueError Banco sem tabela requerida
+PD foreign_keys default: 0
+PD orphan audit row accepted (FK not enforced)
+PE far-future timestamp accepted
+PF 1.25e+307
+PG assets: ['A', 'A ']
+on-bin   rectangular peak=2.0000 @ 50.00Hz  band_rms(all)=1.4142 (true AC rms 1.4142)
+on-bin   hann        peak=2.0000 @ 50.00Hz  band_rms(all)=1.4142 (true AC rms 1.4142)
+on-bin   hamming     peak=2.0000 @ 50.00Hz  band_rms(all)=1.4142 (true AC rms 1.4142)
+on-bin   flattop     peak=2.0000 @ 50.00Hz  band_rms(all)=1.4142 (true AC rms 1.4142)
+half-bin rectangular peak=1.2794 @ 50.00Hz  band_rms(all)=1.4142 (true AC rms 1.4142)
+half-bin hann        peak=1.6982 @ 51.00Hz  band_rms(all)=1.4143 (true AC rms 1.4142)
+half-bin hamming     peak=1.6361 @ 50.00Hz  band_rms(all)=1.4143 (true AC rms 1.4142)
+half-bin flattop     peak=1.9978 @ 51.00Hz  band_rms(all)=1.4143 (true AC rms 1.4142)
+analyze {'rms': 1.4457, 'rms_ac': 1.4142, 'peak_to_peak': 4.0, 'dominant_hz': 50.0, 'dominant_peak': 2.0, 'resolution_hz': 1.0}
+rectangular {'coherent_gain': 1.0, 'enbw_bins': 1.0, 'enbw_hz': 1.0}
+hann {'coherent_gain': 0.4995, 'enbw_bins': 1.5015, 'enbw_hz': 1.5015}
+hamming {'coherent_gain': 0.5396, 'enbw_bins': 1.3638, 'enbw_hz': 1.3638}
+flattop {'coherent_gain': 0.2154, 'enbw_bins': 3.7739, 'enbw_hz': 3.7739}
+[(2, 0, 0, 'SEARCH measurements USING COVERING INDEX sqlite_autoindex_measurements_1 (asset=?)')]
+N=400 ingest 5.9 ms/each; history 8 ms; dashboard 3.7 s, 16.1 MB; db 8.3 MB

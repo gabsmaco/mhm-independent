@@ -5,7 +5,7 @@ from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 import numpy as np
 from history import history
-from spectrum_lab import spectrum
+from spectrum_lab import spectrum, amplitude_label
 from mhm import ingest
 from impact_envelope_lab import envelope_analysis, impact_spectrum
 from plot_navigation import zoom_indices, nearest_visible_bin, frequency_markers, cursor_markers
@@ -237,7 +237,7 @@ class Workspace(ttk.Frame):
             fs,y=read_measurement(self.db,r['id'],self.synthetic.get()); f,a,_=spectrum(y,fs,self.kind.get())
             h=[v['rms'] for v in self.rows if (v['asset'],v['point'],v['unit'])==(r['asset'],r['point'],r['unit'])]
             self.series={'Espectro FFT':(f,a,'Hz',r['unit']+' pico'),'Forma de onda':(np.arange(len(y))/fs,y,'s',r['unit']),'Tendência':(np.arange(1,len(h)+1),np.asarray(h),'Registro',r['unit']+' RMS')}
-            self.selected=r['id']; self.heading.config(text=r['asset']+' / '+r['point']+' / '+r['unit'])
+            self.selected=r['id']; self.heading.config(text=r['asset']+' / '+r['point']+' / '+r['unit']+'  |  Espectro: '+amplitude_label(self.kind.get(),r['unit'])+'  |  RMS, pico a pico e dominante: valores gravados (FFT retangular)')
             for v,t in zip(self.metrics,[f"{r['rms']:.5g}",f"{r['peak_to_peak']:.5g}",('—' if r['dominant_hz'] is None else f"{r['dominant_hz']:.5g} Hz"),str(len(y))]): v.config(text=t)
             for key in self.canvases: self.draw(key)
         except (ValueError,sqlite3.Error,OSError,ArithmeticError,KeyError,TypeError): self.clear(); self.status.set('Medição inválida ou indisponível; nenhuma alteração efetuada.')

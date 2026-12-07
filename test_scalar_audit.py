@@ -3,7 +3,7 @@ from pathlib import Path
 from contextlib import closing
 from scalar_history import ingest_scalars
 from scalar_audit import verify_scalars
-from app import export_audit
+from app_core import export_audit
 class ScalarAuditTests(unittest.TestCase):
     def setUp(self):
         t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.db=Path(t.name)/'db';self.src=Path(t.name)/'sample.csv';self.src.write_text('asset,point,timestamp,unit,metric,value,synthetic\nA,H,2026-11-25T12:00:00Z,mm/s,rms,2,true\n');ingest_scalars(self.db,self.src)

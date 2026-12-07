@@ -2,6 +2,7 @@
 import json, platform, sqlite3, sys, zipfile
 from contextlib import closing
 from pathlib import Path
+import alert_log
 
 VERSION = '0.80.0'
 TABLES = ('measurements', 'import_audit', 'scalar_history', 'scalar_audit', 'routes', 'route_points')
@@ -20,6 +21,9 @@ def collect(db):
                                   'recognized_tables': [t for t in TABLES if t in tables]}
     except (sqlite3.Error, OSError, ValueError):
         pass
+    if report['database']['status'] == 'integrity_error':       # a real finding: record it (no path; logging never changes the report)
+        try: alert_log.event('MHM-3001', 'quick_check falhou ao gerar diagnostico: o banco pode estar danificado', component='diagnostics')
+        except Exception: pass
     return report
 
 def export(db, output):

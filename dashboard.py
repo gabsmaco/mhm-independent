@@ -4,6 +4,7 @@ import argparse, csv, html, io, sqlite3
 from pathlib import Path
 import numpy as np
 from mhm import analyze
+from spectrum_lab import SCALLOPING_NOTE
 from history import history, trend
 from scalar_history import read_scalars
 from collections import defaultdict
@@ -31,7 +32,7 @@ def render(db, synthetic=True):
             m,f,a=analyze(y,fs); h=trend(rows,r['asset'],r['point'],r['unit']); label=esc(f"{r['asset']} / {r['point']} / {r['timestamp']} / {r['unit']}")
             options.append(f'<option value="m{i}">{label}</option>')
             table=''.join(f"<tr><td>{esc(v['timestamp'])}</td><td>{v['rms']:.6g}</td></tr>" for v in h)
-            panels.append(f'<article id="m{i}" hidden><h2>{label}</h2><p>RMS: {m["rms"]:.6g} {esc(r["unit"])} | Pico a pico: {m["peak_to_peak"]:.6g} | Frequência dominante: {esc(m["dominant_hz"])} Hz</p>'+plot(np.arange(len(y))/fs,y,'Forma de onda','Tempo (s)',r['unit'])+plot(f,a,'Espectro FFT retangular','Hz',r['unit']+' pico')+plot(np.arange(len(h))+1,[v['rms'] for v in h],'Tendência RMS','Ordem cronológica',r['unit'])+f'<table><thead><tr><th>Data UTC</th><th>RMS</th></tr></thead><tbody>{table}</tbody></table></article>')
+            panels.append(f'<article id="m{i}" hidden><h2>{label}</h2><p>RMS: {m["rms"]:.6g} {esc(r["unit"])} | Pico a pico: {m["peak_to_peak"]:.6g} | Frequência dominante: {esc(m["dominant_hz"])} Hz</p>'+plot(np.arange(len(y))/fs,y,'Forma de onda','Tempo (s)',r['unit'])+plot(f,a,'Espectro FFT retangular','Hz',r['unit']+' pico')+f'<p><small>Espectro: FFT janela retangular, amplitude de pico. {esc(SCALLOPING_NOTE)}</small></p>'+plot(np.arange(len(h))+1,[v['rms'] for v in h],'Tendência RMS','Ordem cronológica',r['unit'])+f'<table><thead><tr><th>Data UTC</th><th>RMS</th></tr></thead><tbody>{table}</tbody></table></article>')
     groups=defaultdict(list)
     for r in scalars:
         groups[(r['asset'],r['point'],r['unit'],r['metric'])].append(r)
