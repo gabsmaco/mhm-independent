@@ -152,3 +152,17 @@ class BundleRejectionLogging(unittest.TestCase):
             with self.assertRaises(Exception): receive_bundle.verify(bad)
             recs = [json.loads(l) for l in log.read_text().splitlines()]
             self.assertEqual([r['code'] for r in recs], ['MHM-2002']); self.assertNotIn('segredo-cliente', log.read_text())
+
+
+class DiagnosticsLogging(unittest.TestCase):
+    def test_integrity_error_is_logged_critical_and_ok_database_is_silent(self):
+        import alert_log as al, diagnostics, mhm
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); log = d / 'a.log'; al.configure(log); self.addCleanup(al.reset)
+            w = d / 'w.csv'; w.write_text('value\n0\n1\n0\n-1\n'); db = d / 'a.sqlite'; mhm.ingest(db, w, 'A', 'H', 4, 'mm/s', '2026-11-25T12:00:00-03:00', True)
+            n = len(log.read_text().splitlines()); self.assertEqual(diagnostics.collect(db)['database']['status'], 'ok'); self.assertEqual(len(log.read_text().splitlines()), n)
+            with patch('diagnostics.sqlite3.connect') as con:
+                con.return_value.execute.return_value.fetchone.return_value = ('*** in database main ***',)
+                con.return_value.execute.return_value.fetchall.return_value = []
+                self.assertEqual(diagnostics.collect(db)['database']['status'], 'integrity_error')
+            last = json.loads(log.read_text().splitlines()[-1]); self.assertEqual((last['code'], last['level']), ('MHM-3001', 'CRITICAL'))

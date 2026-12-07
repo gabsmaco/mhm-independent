@@ -130,5 +130,5 @@ python vm_alert.py snapshot           # memória/disco agora
 ## 10. Limites conhecidos
 - Windows: o travamento usa `msvcrt` e a verificação de processo usa `ctypes`; **não testados**. Permissões `0600/0700` só valem em POSIX.
 - A agregação é por processo (cada processo tem seu limite).
-- Integrado até agora: backup/restauração, migrações (v2, revisão 1 e escalar), recusa de pacotes, importação (`mhm.ingest`), lote, auditoria, cálculo numérico e ciclo de vida da CLI, da GUI e da interface web. **Ainda sem log próprio:** diagnóstico (ZIP de suporte) e requisições HTTP da interface web.
+- Integrado até agora: backup/restauração, migrações (v2, revisão 1 e escalar), recusa de pacotes, falha de integridade no diagnóstico, importação (`mhm.ingest`), lote, auditoria, cálculo numérico e ciclo de vida da CLI, da GUI e da interface web. **Ainda sem log próprio:** requisições HTTP da interface web.
 - `python -m unittest` não carrega o `conftest.py`: defina `MHM_LOG_DIR` para não escrever no log real durante testes.
