@@ -47,7 +47,7 @@ def make_server(db, port=8770):
         def error(self, status, msg): self.send(status, json.dumps({'error': msg}, ensure_ascii=False).encode(), 'application/json; charset=utf-8')
         def host_ok(self): return self.headers.get('Host') in (f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}')
         def do_GET(self):
-            if not self.host_ok(): return self.error(403, 'Acesso negado')
+            if not self.host_ok(): self._note('MHM-2002', 403, 'host recusado', '/'); return self.error(403, 'Acesso negado')
             if len(self.path) > 2048: return self.error(414, 'Requisicao longa demais')
             u = urlsplit(self.path)
             if u.path in FILES:
@@ -58,8 +58,15 @@ def make_server(db, port=8770):
                 result = route(db, u.path, q)
                 if result is None: return self.error(404, 'Nao encontrado')
                 self.send(200, json.dumps(result, allow_nan=False).encode(), 'application/json; charset=utf-8')
-            except ValueError as exc: self.error(400, str(exc))
-            except (sqlite3.Error, OSError): self.error(503, 'Banco indisponivel')
+            except ValueError as exc: self._note('MHM-2002', 400, 'requisicao rejeitada', u.path); self.error(400, str(exc))
+            except (sqlite3.Error, OSError) as exc: self._note('MHM-2004', 503, 'banco indisponivel', u.path, exc=type(exc).__name__); self.error(503, 'Banco indisponivel')
+            except Exception:                                       # a bug in a handler: record frames (no source/locals), answer without details
+                try: alert_log.unhandled(*sys.exc_info(), 'webui')
+                except Exception: pass
+                self.error(500, 'Erro interno')
+        def _note(self, code, status, msg, path, **kw):         # path only: the query string can carry asset names and is never logged
+            try: alert_log.event(code, msg, component='webui', status=status, path=path[:60], **kw)
+            except Exception: pass
         def _no(self): self.error(405, 'Somente leitura (GET)')
         do_POST = do_PUT = do_DELETE = do_PATCH = _no
     return ThreadingHTTPServer(('127.0.0.1', port), Handler)

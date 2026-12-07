@@ -65,3 +65,22 @@ class Srv(unittest.TestCase):
     def test_long_request_line_rejected(self): self.assertIn(self.get('/api/tree?origin=synthetic&q=' + 'a' * 9000)[0], (400, 414))
 
 if __name__ == '__main__': unittest.main()
+
+
+class WebLogging(unittest.TestCase):
+    def test_rejections_and_internal_errors_are_logged_without_the_query(self):
+        import http.client, json as _j, alert_log, tempfile, threading
+        from pathlib import Path as P
+        from unittest.mock import patch
+        import demo_data
+        from webui import server
+        with tempfile.TemporaryDirectory() as d:
+            d = P(d); log = d / 'a.log'; alert_log.configure(log); self.addCleanup(alert_log.reset); db = d / 'x.sqlite'; demo_data.build(db, days=2, samples=256)
+            srv = server.make_server(db, 0); threading.Thread(target=srv.serve_forever, daemon=True).start(); self.addCleanup(srv.server_close); self.addCleanup(srv.shutdown)
+            def get(path):
+                c = http.client.HTTPConnection('127.0.0.1', srv.server_port); c.request('GET', path); r = c.getresponse(); r.read(); c.close(); return r.status
+            self.assertEqual(get('/api/trend?origin=bogus&asset=SEGREDO-CLIENTE'), 400)
+            with patch('webui.server.route', side_effect=RuntimeError('boom')): self.assertEqual(get('/api/tree?origin=synthetic'), 500)
+            self.assertEqual(get('/api/tree?origin=synthetic'), 200)
+            recs = [_j.loads(l) for l in log.read_text().splitlines()]
+            self.assertEqual([r['code'] for r in recs if r['component'] == 'webui'], ['MHM-2002', 'MHM-9001']); self.assertNotIn('SEGREDO', log.read_text())

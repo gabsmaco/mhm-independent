@@ -53,6 +53,7 @@ Para seguir uma operação inteira, filtre pelo `cid`: `jq -c 'select(.cid=="abc
 | `MHM-2001` | INFO | `IMPORT_OK` |
 | `MHM-2002` | WARNING | `INPUT_REJECTED` |
 | `MHM-2003` | INFO | `BATCH_IMPORT_DONE` |
+| `MHM-2004` | ERROR | `WEB_REQUEST_FAILED` |
 | `MHM-3001` | CRITICAL | `DB_INTEGRITY_FAILED` |
 | `MHM-3002` | ERROR | `AUDIT_MISMATCH` |
 | `MHM-3003` | INFO | `AUDIT_OK` |
@@ -130,5 +131,5 @@ python vm_alert.py snapshot           # memória/disco agora
 ## 10. Limites conhecidos
 - Windows: o travamento usa `msvcrt` e a verificação de processo usa `ctypes`; **não testados**. Permissões `0600/0700` só valem em POSIX.
 - A agregação é por processo (cada processo tem seu limite).
-- Integrado até agora: backup/restauração, migrações (v2, revisão 1 e escalar), recusa de pacotes, falha de integridade no diagnóstico, importação (`mhm.ingest`), lote, auditoria, cálculo numérico e ciclo de vida da CLI, da GUI e da interface web. **Ainda sem log próprio:** requisições HTTP da interface web.
+- Integrado até agora: backup/restauração, migrações (v2, revisão 1 e escalar), recusa de pacotes, falha de integridade no diagnóstico, importação (`mhm.ingest`), lote, auditoria, cálculo numérico e ciclo de vida da CLI, da GUI e da interface web. **Interface web:** só recusas (400/403), falhas de banco (503) e exceções (500) são registradas, apenas com o caminho da rota (nunca a query); requisições bem-sucedidas não geram evento.
 - `python -m unittest` não carrega o `conftest.py`: defina `MHM_LOG_DIR` para não escrever no log real durante testes.
