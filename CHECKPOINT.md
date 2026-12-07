@@ -104,3 +104,10 @@
 - Todo resultado carrega `validated_physically=False` e o rótulo "NAO VALIDADO FISICAMENTE". Nenhum modelo de sensor ou instrumento é presumido.
 - **Ainda não persistido no banco** (exigiria mudança de esquema): fica para depois da revisão do esquema v2.
 - Testes: `test_calibration.py` (9 casos, 14 subtestes). Suíte: **646 testes**.
+
+### Entrega 9 — banco de demonstração sintético (`demo_data.py`)
+- Gera, de forma **determinística** (semente fixa), 3 ativos, 6 pontos e 20 dias de medições diárias de 4096 amostras a 5120 Hz, mais o histórico escalar RMS. Tudo entra pelos caminhos públicos (`mhm.ingest`, `ingest_scalars`) com `synthetic=True`, então tem a auditoria normal. Um ponto de rolamento (`BOMBA-02/MOT-LOA`) degrada (1×/2× e impactos repetitivos) e cruza ATENÇÃO e depois CRÍTICO com limites de 3 e 5 mm/s (RMS); os demais ficam NORMAL. As razões de frequência são ilustrativas, **não** de um rolamento real.
+- Não sobrescreve, publica por `os.link` e limpa o temporário. Tamanhos limitados (1–120 dias; 256–65536 amostras, potência de 2).
+- Medido: 120 medições em 2,2 s e 9,9 MB; auditoria `ok`; relatório gerado. **Dado para P2-7:** o painel HTML dessa base levou 2,8 s e gerou 6,4 MB (cresce com a quantidade de medições).
+- Correção de rota: a primeira calibração da degradação deixava o ponto com falha em RMS ≈ 2,9, abaixo do limite de 3; o teste inicial só passava por acaso. Aumentei a degradação, endureci o teste (exige NORMAL → ATENÇÃO → CRÍTICO, sem melhora) e confirmei antes de commitar.
+- Testes: `test_demo_data.py` (8 casos). Suíte: **654 testes**.
