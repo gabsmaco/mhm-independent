@@ -95,3 +95,6 @@
 - Nyquist, janela retangular: exato (1,5 no último bin).
 - **Novo achado P3 (limitação, não erro de FFT):** com hann e flattop, um tom **exatamente** no Nyquist lê certo no último bin, mas o bin vizinho (N/2−1) recebe o peso unilateral ×2 e lê **mais alto** (hann 1,535; flattop 2,905 para um tom de 1,5), então o dominante sai um bin abaixo. Hamming não é afetado (1,305). Só atinge tons a ~1 bin do Nyquist, região normalmente atenuada pelo anti-aliasing. Cálculo **não alterado**; o teste documenta o comportamento.
 - Correção de rota: minha primeira leitura da sonda dizia que o último bin zerava; estava errada (eu li `a[0]` no lugar de `a[-1]`). Os testes foram escritos de novo sobre os valores medidos.
+
+### Entrega 7 — matriz de paridade funcional inicial
+- `docs/MATRIZ_PARIDADE.md`: 17 linhas (referência, implementação atual, lacuna, evidência, teste de aceitação, prioridade). **Nenhuma linha foi observada no MHM 5.50**: a referência é hipótese genérica até haver fonte autorizada. Linhas 16 e 17 marcadas como bloqueadas por procedência e fora de escopo. Nenhum material de terceiros foi aberto ou usado.
